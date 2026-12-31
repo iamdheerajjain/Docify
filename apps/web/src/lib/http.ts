@@ -1,6 +1,17 @@
-import { ERROR_DEFINITIONS, type ApiErrorBody, type ErrorCode } from '@repo/shared';
+import { ERROR_DEFINITIONS, type ErrorCode } from '@repo/shared';
+import { z } from 'zod';
 
 import { env } from '@/config/env';
+
+const UPLOAD_PROGRESS_THROTTLE_MS = 100;
+
+const apiErrorPayloadSchema = z.object({
+  error: z.object({
+    code: z.string().optional(),
+    message: z.string().optional(),
+    requestId: z.string().optional(),
+  }),
+});
 
 export class ApiError extends Error {
   public readonly code: ErrorCode;
@@ -29,20 +40,16 @@ function isErrorCode(value: unknown): value is ErrorCode {
 }
 
 export function parseApiErrorPayload(payload: unknown, status: number): ApiError {
-  if (payload && typeof payload === 'object' && 'error' in payload) {
-    const error = (payload as ApiErrorBody).error;
-    if (error && typeof error === 'object') {
-      const code = isErrorCode(error.code) ? error.code : 'INTERNAL';
-      const message =
-        typeof error.message === 'string' && error.message.length > 0
-          ? error.message
-          : ERROR_DEFINITIONS[code].message;
-      const requestId = typeof error.requestId === 'string' ? error.requestId : undefined;
-      return new ApiError(code, status, message, requestId);
-    }
+  const parsed = apiErrorPayloadSchema.safeParse(payload);
+  if (!parsed.success) {
+    return new ApiError('INTERNAL', status);
   }
 
-  return new ApiError('INTERNAL', status);
+  const { error } = parsed.data;
+  const code = error.code && isErrorCode(error.code) ? error.code : 'INTERNAL';
+  const message =
+    error.message && error.message.length > 0 ? error.message : ERROR_DEFINITIONS[code].message;
+  return new ApiError(code, status, message, error.requestId);
 }
 
 export async function fetchJson<T>(path: string, signal?: AbortSignal): Promise<T> {
@@ -108,10 +115,21 @@ export function uploadFormData(options: UploadRequestOptions): Promise<UploadRes
 
     options.signal?.addEventListener('abort', onAbort, { once: true });
 
+    let lastProgressAt = 0;
+    let lastProgressPercent = -1;
+
     xhr.upload.addEventListener('progress', (event) => {
       if (event.lengthComputable && event.total > 0) {
         const percent = Math.min(100, Math.round((event.loaded / event.total) * 100));
-        options.onUploadProgress?.(percent);
+        const now = Date.now();
+        const shouldEmit =
+          percent === 100 ||
+          (percent !== lastProgressPercent && now - lastProgressAt >= UPLOAD_PROGRESS_THROTTLE_MS);
+        if (shouldEmit) {
+          lastProgressAt = now;
+          lastProgressPercent = percent;
+          options.onUploadProgress?.(percent);
+        }
       }
     });
 
