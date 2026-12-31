@@ -1,0 +1,52 @@
+import { MAX_ACTIVE_JOBS, MAX_WAITING_JOBS } from '@repo/shared';
+import type { NextFunction, Request, RequestHandler, Response } from 'express';
+
+import { AppError } from '../errors/AppError';
+
+export interface ConcurrencyLimitOptions {
+  readonly maxActive?: number;
+  readonly maxWaiting?: number;
+}
+
+export function createConcurrencyLimiter(options?: ConcurrencyLimitOptions): RequestHandler {
+  const maxActive = options?.maxActive ?? MAX_ACTIVE_JOBS;
+  const maxWaiting = options?.maxWaiting ?? MAX_WAITING_JOBS;
+
+  let active = 0;
+  const queue: Array<() => void> = [];
+
+  return (_req: Request, res: Response, next: NextFunction): void => {
+    let released = false;
+
+    const release = (): void => {
+      if (released) {
+        return;
+      }
+      released = true;
+      active = Math.max(0, active - 1);
+      const nextJob = queue.shift();
+      if (nextJob) {
+        nextJob();
+      }
+    };
+
+    const start = (): void => {
+      active += 1;
+      res.once('finish', release);
+      res.once('close', release);
+      next();
+    };
+
+    if (active < maxActive) {
+      start();
+      return;
+    }
+
+    if (queue.length >= maxWaiting) {
+      next(new AppError('SERVER_BUSY'));
+      return;
+    }
+
+    queue.push(start);
+  };
+}
