@@ -35,8 +35,8 @@ export function ThemeToggle() {
   return (
     <Button
       type="button"
-      variant="ghost"
-      size="icon"
+      variant="outline"
+      size="icon-sm"
       onClick={toggleTheme}
       aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
       className="pointer-coarse:min-h-11 pointer-coarse:min-w-11"

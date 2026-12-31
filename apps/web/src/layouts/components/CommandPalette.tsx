@@ -241,22 +241,6 @@ export function CommandPalette() {
                 </div>
               )}
             </div>
-
-            <div className="border-border bg-muted/30 text-muted-foreground flex items-center justify-between border-t px-3 py-2 text-xs">
-              <span>
-                <kbd className="bg-background border-border rounded border px-1.5 py-0.5 font-mono text-[0.6875rem]">
-                  ↑↓
-                </kbd>{' '}
-                Navigate{' '}
-                <kbd className="bg-background border-border ml-2 rounded border px-1.5 py-0.5 font-mono text-[0.6875rem]">
-                  ↵
-                </kbd>{' '}
-                Open
-              </span>
-              <span className="tabular-nums">
-                {flatFiltered.length} {flatFiltered.length === 1 ? 'tool' : 'tools'}
-              </span>
-            </div>
           </div>
         </div>,
         document.body,
