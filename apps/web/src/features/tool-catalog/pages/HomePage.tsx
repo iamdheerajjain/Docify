@@ -107,7 +107,7 @@ export default function HomePage() {
         <section
           aria-label="Recent jobs"
           data-gsap-recent=""
-          className="border-border bg-card mb-8 space-y-3 rounded-xl border p-4"
+          className="border-border bg-card mb-8 space-y-3 rounded-3xl border p-4"
         >
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 text-sm">
@@ -135,7 +135,7 @@ export default function HomePage() {
                 key={job.id}
                 to={getToolRoute(job.toolSlug)}
                 viewTransition
-                className="micro-press border-border bg-background hover:bg-muted hover:border-foreground/20 inline-flex max-w-full items-center gap-2 rounded-md border px-2.5 py-1 text-xs"
+                className="micro-press border-border bg-background hover:bg-muted hover:border-foreground/20 inline-flex max-w-full items-center gap-2 rounded-full border px-3 py-1 text-xs"
               >
                 <span className="truncate font-medium">{job.fileName}</span>
                 <span className="text-muted-foreground shrink-0">· {job.toolTitle}</span>

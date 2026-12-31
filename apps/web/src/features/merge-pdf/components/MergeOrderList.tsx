@@ -41,7 +41,7 @@ export function MergeOrderList({ items, onMoveUp, onMoveDown, onRemove }: MergeO
   return (
     <ul
       ref={listRef}
-      className="border-border rounded-lg border"
+      className="border-border rounded-2xl border"
       aria-label="Selected PDF files in merge order"
     >
       {items.map((item, index) => (

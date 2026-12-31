@@ -67,7 +67,7 @@ export function FileDropzone({
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
       className={cn(
-        'group/drop border-border hover:border-foreground/25 flex flex-col items-center justify-center rounded-lg border border-dashed text-center transition-colors duration-150 [contain:layout_style]',
+        'group/drop border-border hover:border-foreground/25 flex flex-col items-center justify-center rounded-2xl border border-dashed text-center transition-colors duration-150 [contain:layout_style]',
         compact
           ? 'gap-2 px-4 py-5'
           : 'gap-5 px-5 py-[clamp(2rem,7dvh,3.5rem)] md:flex-row md:justify-between md:px-[clamp(1.75rem,3vw,3rem)] md:py-[clamp(2.5rem,7dvh,4rem)] md:text-left',
@@ -116,7 +116,7 @@ export function FileDropzone({
       ) : (
         <>
           <div className="flex flex-col items-center gap-3 md:flex-row md:items-center md:gap-4">
-            <div className="bg-muted shrink-0 rounded-xl p-3 md:p-3.5">
+            <div className="bg-muted shrink-0 rounded-full p-3 md:p-3.5">
               <LottieAnimation
                 animationData={uploadArrowAnimation}
                 className="size-7 md:size-8"

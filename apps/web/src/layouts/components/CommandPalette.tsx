@@ -166,7 +166,7 @@ export function CommandPalette() {
           />
           <div
             ref={dialogPanelRef}
-            className="border-border bg-background relative z-10 flex max-h-[min(36rem,82dvh)] w-[min(94vw,38rem)] flex-col overflow-hidden rounded-xl border shadow-2xl"
+            className="border-border bg-background relative z-10 flex max-h-[min(36rem,82dvh)] w-[min(94vw,38rem)] flex-col overflow-hidden rounded-3xl border shadow-2xl"
           >
             <div className="border-border flex items-center gap-2 border-b px-3 py-2.5">
               <Search className="text-muted-foreground size-4 shrink-0" aria-hidden="true" />
@@ -216,14 +216,14 @@ export function CommandPalette() {
                             type="button"
                             onClick={() => handleSelect(tool)}
                             onMouseEnter={() => setActiveIndex(flatIndex)}
-                            className={`group/tool micro-press flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm ${
+                            className={`group/tool micro-press flex w-full items-center gap-3 rounded-2xl px-3 py-2 text-left text-sm ${
                               flatIndex === activeIndex
                                 ? 'bg-muted text-foreground'
                                 : 'text-foreground/90 hover:bg-muted/60'
                             }`}
                           >
                             <div
-                              className={`flex size-8 shrink-0 items-center justify-center rounded-md ${GROUP_ICON_TILE_STYLES[tool.group]}`}
+                              className={`flex size-8 shrink-0 items-center justify-center rounded-full ${GROUP_ICON_TILE_STYLES[tool.group]}`}
                             >
                               <ToolIcon slug={tool.slug} className="size-4" />
                             </div>

@@ -33,7 +33,7 @@ export function ConversionProgress({ status, percent = 0, onCancel }: Conversion
   );
 
   return (
-    <div ref={rootRef} className="border-border space-y-4 rounded-lg border p-6">
+    <div ref={rootRef} className="border-border space-y-4 rounded-2xl border p-6">
       {status === 'uploading' ? (
         <div className="space-y-2">
           <div className="flex items-center justify-between text-sm">

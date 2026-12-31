@@ -177,7 +177,7 @@ export default function QrGeneratorPage() {
         </div>
 
         {pngUrl && pdfUrl && value.trim() ? (
-          <div className="space-y-4 rounded-lg border p-4">
+          <div className="space-y-4 rounded-2xl border p-4">
             <div className="flex justify-center rounded bg-white p-4">
               <img
                 src={pngUrl}

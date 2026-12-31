@@ -136,7 +136,7 @@ export function PdfThumbnailGrid({
   }
 
   return (
-    <div className="space-y-2 rounded-lg border p-3">
+    <div className="space-y-2 rounded-2xl border p-3">
       <div className="text-muted-foreground flex flex-wrap items-center justify-between gap-2 text-xs">
         <span>
           {mode === 'organize'

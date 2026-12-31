@@ -120,7 +120,7 @@ function ImageLivePreview({
   return (
     <div
       aria-label="Image conversion preview"
-      className="flex flex-wrap items-center gap-4 rounded-lg border p-3 text-xs"
+      className="flex flex-wrap items-center gap-4 rounded-2xl border p-3 text-xs"
     >
       <img
         src={stats.originalUrl}

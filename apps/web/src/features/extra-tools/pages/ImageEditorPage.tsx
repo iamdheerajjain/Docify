@@ -231,7 +231,7 @@ export default function ImageEditorPage() {
           </div>
 
           {preview ? (
-            <div className="space-y-3 rounded-lg border p-4">
+            <div className="space-y-3 rounded-2xl border p-4">
               <div className="text-muted-foreground flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span>
                   Original: {preview.origWidth} × {preview.origHeight}px (

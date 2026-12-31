@@ -167,7 +167,7 @@ export function ExtraToolView({
       ) : null}
 
       {batchProgress ? (
-        <div className="flex items-center justify-center gap-2 rounded-lg border p-6 text-sm">
+        <div className="flex items-center justify-center gap-2 rounded-2xl border p-6 text-sm">
           <Loader2 className="size-4 animate-spin" />
           <span>
             Processing {batchProgress.current} of {batchProgress.total}…
@@ -176,7 +176,7 @@ export function ExtraToolView({
       ) : null}
 
       {batchZipUrl ? (
-        <div className="border-border xs:p-6 space-y-4 rounded-lg border p-4">
+        <div className="border-border xs:p-6 space-y-4 rounded-2xl border p-4">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="text-foreground size-5" aria-hidden="true" />
             <h2 className="text-base font-semibold">

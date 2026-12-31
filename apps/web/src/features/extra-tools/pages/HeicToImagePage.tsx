@@ -124,7 +124,7 @@ export default function HeicToImagePage() {
               {converting ? 'Decoding HEIC locally…' : tool.actionLabel}
             </Button>
           ) : (
-            <div className="space-y-3 rounded-lg border p-4">
+            <div className="space-y-3 rounded-2xl border p-4">
               <div className="text-muted-foreground text-xs">
                 Converted locally: <strong>{formatBytes(result.sizeBytes)}</strong>
               </div>

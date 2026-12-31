@@ -41,7 +41,7 @@ export function ImageOrderList({ items, onMoveUp, onMoveDown, onRemove }: ImageO
   return (
     <ul
       ref={listRef}
-      className="border-border rounded-lg border"
+      className="border-border rounded-2xl border"
       aria-label="Selected images in page order"
     >
       {items.map((item, index) => (

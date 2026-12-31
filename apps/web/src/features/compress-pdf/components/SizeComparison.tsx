@@ -9,7 +9,7 @@ export function SizeComparison({ originalBytes, compressedBytes }: SizeCompariso
   const summary = formatSavings(originalBytes, compressedBytes);
 
   return (
-    <div className="border-border bg-muted/40 space-y-1.5 rounded-lg border px-4 py-3 text-sm">
+    <div className="border-border bg-muted/40 space-y-1.5 rounded-2xl border px-4 py-3 text-sm">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-muted-foreground">Original size</span>
         <span className="text-foreground font-medium">{summary.originalLabel}</span>

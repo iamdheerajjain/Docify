@@ -83,7 +83,7 @@ export function ToolPageShell({ tool, statusMessage = '', children }: ToolPageSh
 
       <div
         data-gsap-tool-card-shell=""
-        className="sm:bg-card sm:border-border space-y-5 sm:rounded-xl sm:border sm:p-8"
+        className="sm:bg-card sm:border-border space-y-5 sm:rounded-3xl sm:border sm:p-8"
       >
         {!isBrowserTool && isWaking ? <ServerWakingNotice /> : null}
         {children}

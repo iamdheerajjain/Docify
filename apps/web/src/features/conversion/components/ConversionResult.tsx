@@ -126,7 +126,7 @@ export function ConversionResult({ result, onReset }: ConversionResultProps) {
   }, [result.fileName, result.sizeBytes]);
 
   return (
-    <div ref={rootRef} className="border-border xs:p-6 space-y-5 rounded-lg border p-4">
+    <div ref={rootRef} className="border-border xs:p-6 space-y-5 rounded-2xl border p-4">
       <div className="flex items-start gap-3">
         <LottieAnimation
           animationData={successCheckAnimation}

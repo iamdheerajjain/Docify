@@ -33,7 +33,7 @@ export function SelectedFileList({ items, onRemove }: SelectedFileListProps) {
   );
 
   return (
-    <ul ref={listRef} className="border-border divide-border rounded-lg border">
+    <ul ref={listRef} className="border-border divide-border rounded-2xl border">
       {items.map((item, index) => (
         <li key={item.id} data-gsap-file-row="">
           {index > 0 ? <Separator /> : null}
