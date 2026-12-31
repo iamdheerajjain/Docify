@@ -52,10 +52,10 @@ export default function HomePage() {
               <Link
                 key={job.id}
                 to={getToolRoute(job.toolSlug)}
-                className="border-border bg-background hover:bg-muted inline-flex items-center gap-2 rounded-md border px-2.5 py-1 text-xs transition"
+                className="border-border bg-background hover:bg-muted inline-flex max-w-full items-center gap-2 rounded-md border px-2.5 py-1 text-xs transition"
               >
-                <span className="font-medium">{job.fileName}</span>
-                <span className="text-muted-foreground">· {job.toolTitle}</span>
+                <span className="truncate font-medium">{job.fileName}</span>
+                <span className="text-muted-foreground shrink-0">· {job.toolTitle}</span>
               </Link>
             ))}
           </div>

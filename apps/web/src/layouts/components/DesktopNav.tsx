@@ -10,7 +10,7 @@ import {
   NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu';
 import { getToolRoute } from '@/constants/routes';
-import { ToolIcon, useToolGroups } from '@/features/tool-catalog';
+import { GROUP_ICON_TEXT_STYLES, ToolIcon, useToolGroups } from '@/features/tool-catalog';
 
 export function DesktopNav() {
   const groups = useToolGroups();
@@ -51,7 +51,7 @@ export function DesktopNav() {
                         >
                           <ToolIcon
                             slug={tool.slug}
-                            className="text-muted-foreground size-4 shrink-0"
+                            className={`size-4 shrink-0 ${GROUP_ICON_TEXT_STYLES[tool.group]}`}
                           />
                           <span>{tool.title}</span>
                         </NavigationMenuLink>

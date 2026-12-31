@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { getToolRoute } from '@/constants/routes';
-import { ToolIcon, useToolGroups } from '@/features/tool-catalog';
+import { GROUP_ICON_TILE_STYLES, ToolIcon, useToolGroups } from '@/features/tool-catalog';
 
 function matchesQuery(tool: ToolDefinition, groupLabel: string, rawQuery: string): boolean {
   const q = rawQuery.trim().toLowerCase();
@@ -22,6 +22,9 @@ export function CommandPalette() {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const mobileTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const navigate = useNavigate();
   const allGroups = useToolGroups();
@@ -51,18 +54,40 @@ export function CommandPalette() {
     return { groupedResults: groups, flatFiltered: flat };
   }, [allGroups, query]);
 
+  const handleClose = (restoreFocus = true) => {
+    setOpen(false);
+    setQuery('');
+    setActiveIndex(0);
+    if (restoreFocus) {
+      const target = lastTriggerRef.current;
+      lastTriggerRef.current = null;
+      window.setTimeout(() => target?.focus(), 0);
+    } else {
+      lastTriggerRef.current = null;
+    }
+  };
+
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
         event.preventDefault();
-        setOpen((prev) => !prev);
-      } else if (event.key === 'Escape') {
-        setOpen(false);
+        if (open) {
+          handleClose();
+        } else {
+          lastTriggerRef.current =
+            document.activeElement instanceof HTMLButtonElement
+              ? document.activeElement
+              : triggerRef.current;
+          setOpen(true);
+        }
+      } else if (event.key === 'Escape' && open) {
+        event.preventDefault();
+        handleClose();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -81,14 +106,8 @@ export function CommandPalette() {
     }
   }, [activeIndex, open]);
 
-  const handleClose = () => {
-    setOpen(false);
-    setQuery('');
-    setActiveIndex(0);
-  };
-
   const handleSelect = (tool: ToolDefinition) => {
-    handleClose();
+    handleClose(false);
     void navigate(getToolRoute(tool.slug));
   };
 
@@ -116,7 +135,7 @@ export function CommandPalette() {
           <button
             type="button"
             aria-label="Close command palette backdrop"
-            onClick={handleClose}
+            onClick={() => handleClose()}
             className="fixed inset-0 cursor-default"
           />
           <div className="border-border bg-background relative z-10 flex max-h-[min(36rem,82dvh)] w-[min(94vw,38rem)] flex-col overflow-hidden rounded-xl border shadow-2xl">
@@ -125,6 +144,7 @@ export function CommandPalette() {
               <Input
                 ref={inputRef}
                 type="text"
+                aria-label="Search tools"
                 placeholder="Search tools"
                 value={query}
                 onChange={(event) => {
@@ -138,7 +158,7 @@ export function CommandPalette() {
                 type="button"
                 variant="ghost"
                 size="sm"
-                onClick={handleClose}
+                onClick={() => handleClose()}
                 className="text-muted-foreground h-7 shrink-0 px-2 font-mono text-xs"
               >
                 Esc
@@ -173,7 +193,9 @@ export function CommandPalette() {
                                 : 'text-foreground/90 hover:bg-muted/60'
                             }`}
                           >
-                            <div className="bg-background border-border/60 text-muted-foreground flex size-8 shrink-0 items-center justify-center rounded-md border">
+                            <div
+                              className={`flex size-8 shrink-0 items-center justify-center rounded-md ${GROUP_ICON_TILE_STYLES[tool.group]}`}
+                            >
                               <ToolIcon slug={tool.slug} className="size-4" />
                             </div>
                             <div className="min-w-0 flex-1">
@@ -215,10 +237,14 @@ export function CommandPalette() {
   return (
     <>
       <Button
+        ref={triggerRef}
         type="button"
         variant="outline"
         size="sm"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          lastTriggerRef.current = triggerRef.current;
+          setOpen(true);
+        }}
         aria-label="Open command palette"
         className="text-muted-foreground hidden gap-2 sm:inline-flex"
       >
@@ -228,10 +254,14 @@ export function CommandPalette() {
       </Button>
 
       <Button
+        ref={mobileTriggerRef}
         type="button"
         variant="ghost"
         size="sm"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          lastTriggerRef.current = mobileTriggerRef.current;
+          setOpen(true);
+        }}
         aria-label="Search tools"
         className="sm:hidden"
       >

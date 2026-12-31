@@ -13,7 +13,7 @@ import {
   SheetTrigger,
 } from '@/components/ui/sheet';
 import { getToolRoute, ROUTES } from '@/constants/routes';
-import { ToolIcon, useToolGroups } from '@/features/tool-catalog';
+import { GROUP_ICON_TEXT_STYLES, ToolIcon, useToolGroups } from '@/features/tool-catalog';
 
 export function MobileNav() {
   const [open, setOpen] = useState(false);
@@ -54,7 +54,7 @@ export function MobileNav() {
                       >
                         <ToolIcon
                           slug={tool.slug}
-                          className="text-muted-foreground size-4 shrink-0"
+                          className={`size-4 shrink-0 ${GROUP_ICON_TEXT_STYLES[tool.group]}`}
                         />
                         <span>{tool.title}</span>
                       </Link>

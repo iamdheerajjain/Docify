@@ -206,7 +206,7 @@ export default function QrGeneratorPage() {
           </div>
         ) : (
           <Button type="button" disabled className="w-full">
-            Enter text to generate
+            {value.trim() ? 'Generating…' : 'Enter text to generate'}
           </Button>
         )}
 
