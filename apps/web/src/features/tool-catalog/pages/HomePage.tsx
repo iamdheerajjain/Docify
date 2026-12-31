@@ -1,5 +1,6 @@
+import type { ToolGroup } from '@repo/shared';
 import { Clock, Trash2 } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
 
 import { Button } from '@/components/ui/button';
@@ -7,13 +8,21 @@ import { SITE_NAME, SITE_TAGLINE } from '@/config/site';
 import { getToolRoute } from '@/constants/routes';
 import { gsap, MOTION_DURATION, MOTION_EASE, prefersReducedMotion, useGSAP } from '@/lib/motion';
 import { clearRecentHistory, readRecentHistory, type RecentJobEntry } from '@/lib/recentHistory';
-import { ToolGroupList } from '../components/ToolGroupList';
+import { ToolRow } from '../components/ToolRow';
 import { useToolGroups } from '../hooks/useToolGroups';
 
 export default function HomePage() {
   const groups = useToolGroups();
+  const [activeGroup, setActiveGroup] = useState<'all' | ToolGroup>('all');
   const [recentJobs, setRecentJobs] = useState<readonly RecentJobEntry[]>(() =>
     readRecentHistory(),
+  );
+  const visibleTools = useMemo(
+    () =>
+      activeGroup === 'all'
+        ? groups.flatMap((section) => section.tools)
+        : (groups.find((section) => section.group === activeGroup)?.tools ?? []),
+    [activeGroup, groups],
   );
   const rootRef = useRef<HTMLDivElement | null>(null);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
@@ -51,10 +60,47 @@ export default function HomePage() {
     <div ref={rootRef} className="app-container page-y">
       <title>{`${SITE_NAME} - ${SITE_TAGLINE}`}</title>
 
-      <div className="mb-8 max-w-2xl">
+      <div className="mx-auto mb-7 max-w-2xl text-center">
         <h1 ref={headingRef} className="text-4xl leading-[1.1] font-medium tracking-tight">
           {SITE_TAGLINE}
         </h1>
+      </div>
+
+      <div
+        role="group"
+        aria-label="Filter tools by category"
+        className="mb-10 flex flex-wrap items-center justify-center gap-3"
+      >
+        <button
+          type="button"
+          aria-pressed={activeGroup === 'all'}
+          onClick={() => setActiveGroup('all')}
+          className={`micro-press focus-visible:ring-ring inline-flex h-10 items-center rounded-full border px-5 text-sm font-medium outline-none focus-visible:ring-2 ${
+            activeGroup === 'all'
+              ? 'border-foreground bg-foreground text-background'
+              : 'border-border bg-card text-foreground/80 hover:bg-muted hover:text-foreground'
+          }`}
+        >
+          All
+        </button>
+        {groups.map((section) => {
+          const isActive = activeGroup === section.group;
+          return (
+            <button
+              key={section.group}
+              type="button"
+              aria-pressed={isActive}
+              onClick={() => setActiveGroup(section.group)}
+              className={`micro-press focus-visible:ring-ring inline-flex h-10 items-center rounded-full border px-5 text-sm font-medium outline-none focus-visible:ring-2 ${
+                isActive
+                  ? 'border-foreground bg-foreground text-background'
+                  : 'border-border bg-card text-foreground/80 hover:bg-muted hover:text-foreground'
+              }`}
+            >
+              {section.shortLabel}
+            </button>
+          );
+        })}
       </div>
 
       {recentJobs.length > 0 ? (
@@ -99,7 +145,11 @@ export default function HomePage() {
         </section>
       ) : null}
 
-      <ToolGroupList groups={groups} />
+      <div key={activeGroup} className="tool-grid">
+        {visibleTools.map((tool) => (
+          <ToolRow key={tool.slug} tool={tool} />
+        ))}
+      </div>
     </div>
   );
 }

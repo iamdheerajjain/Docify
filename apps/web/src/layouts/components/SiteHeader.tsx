@@ -5,7 +5,6 @@ import { SITE_NAME } from '@/config/site';
 import { ROUTES } from '@/constants/routes';
 import { gsap, MOTION_DURATION, MOTION_EASE, prefersReducedMotion, useGSAP } from '@/lib/motion';
 import { CommandPalette } from './CommandPalette';
-import { DesktopNav } from './DesktopNav';
 import { MobileNav } from './MobileNav';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -55,7 +54,6 @@ export function SiteHeader() {
 
         <div data-gsap-header-item="" className="flex items-center gap-1">
           <CommandPalette />
-          <DesktopNav />
           <ThemeToggle />
           <MobileNav />
         </div>

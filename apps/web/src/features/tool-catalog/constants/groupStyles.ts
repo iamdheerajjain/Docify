@@ -2,8 +2,7 @@ import type { ToolGroup } from '@repo/shared';
 
 const NEUTRAL_TILE =
   'bg-muted text-muted-foreground transition-colors duration-150 group-hover/tool:text-foreground';
-const NEUTRAL_TEXT =
-  'text-muted-foreground transition-colors duration-150 group-hover/navitem:text-foreground';
+const NEUTRAL_TEXT = 'text-muted-foreground';
 
 export const GROUP_ICON_TILE_STYLES: Readonly<Record<ToolGroup, string>> = {
   'to-pdf': NEUTRAL_TILE,

@@ -187,7 +187,7 @@ export function ExtraToolView({
             <a
               href={batchZipUrl}
               download={`${slug}-batch.zip`}
-              className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-md px-4 text-sm font-medium"
+              className="bg-foreground text-background hover:bg-foreground/90 inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition-colors"
             >
               <Download className="size-4" aria-hidden="true" />
               Download ZIP

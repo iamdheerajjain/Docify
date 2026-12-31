@@ -310,20 +310,6 @@
   }
 }
 
-[data-slot='navigation-menu-content'] {
-  transition:
-    opacity 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
-  transition-behavior: allow-discrete;
-}
-
-@starting-style {
-  [data-slot='navigation-menu-content'] {
-    opacity: 0;
-    transform: translateY(4px) scale(0.985);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -376,7 +362,6 @@
 
   /* Tier 2: soften alerts, menus, and route transitions to short opacity crossfades. */
   [data-slot='alert'],
-  [data-slot='navigation-menu-content'],
   [data-slot='sheet-content'] {
     transition: opacity 150ms ease !important;
     transform: none !important;

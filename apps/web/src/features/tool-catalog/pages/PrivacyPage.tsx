@@ -13,7 +13,6 @@ import {
 
 export default function PrivacyPage() {
   const rootRef = useRef<HTMLDivElement | null>(null);
-  const browserTools = TOOL_DEFINITIONS.filter((tool) => tool.processedBy === 'browser');
   const adobeTools = TOOL_DEFINITIONS.filter((tool) => tool.processedBy === 'adobe');
   const serverTools = TOOL_DEFINITIONS.filter((tool) => tool.processedBy === 'server');
 
@@ -104,29 +103,6 @@ export default function PrivacyPage() {
             ))}
           </ul>
         </section>
-
-        {browserTools.length > 0 ? (
-          <section
-            data-gsap-privacy-section=""
-            aria-labelledby="browser-tools"
-            className="max-w-prose space-y-3 md:col-span-2"
-          >
-            <h2 id="browser-tools" className="text-xl font-medium">
-              Processed in your browser
-            </h2>
-            <p className="text-base leading-relaxed">
-              These tools run completely locally in your browser. Your files are never uploaded to
-              our server or any third party:
-            </p>
-            <ul className="text-muted-foreground list-disc space-y-1 pl-5 text-sm leading-relaxed sm:columns-2 sm:gap-x-8">
-              {browserTools.map((tool) => (
-                <li key={tool.slug} className="break-inside-avoid">
-                  {tool.title}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
       </div>
     </div>
   );

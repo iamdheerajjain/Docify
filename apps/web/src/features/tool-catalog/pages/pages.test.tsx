@@ -17,12 +17,13 @@ describe('tool-catalog pages', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
       'Convert and edit documents',
     );
-    expect(screen.getByRole('heading', { name: 'Convert to PDF' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Convert from PDF' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Organize & Pages' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Edit & Optimize' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Security & Privacy' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Images & Utilities' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'All' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Convert to PDF' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Convert from PDF' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Organize Pages' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Edit & Optimize' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'PDF Security' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Images & Utilities' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Merge PDF/i })).toHaveAttribute('href', '/merge-pdf');
     expect(screen.getByRole('link', { name: /JPG to PDF/i })).toHaveAttribute(
       'href',
