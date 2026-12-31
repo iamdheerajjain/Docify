@@ -33,12 +33,21 @@ export function createCompressPdfService(repository: CompressPdfRepository): Com
         throw new AppError('PASSWORD_PROTECTED');
       }
 
-      const pageCount = await repository.getPageCount(inputPath, signal);
-      if (pageCount > MAX_ADOBE_INPUT_PAGES) {
-        throw new AppError('TOO_MANY_PAGES');
+      const engine = options.engine ?? 'local';
+      if (engine === 'adobe') {
+        const pageCount = await repository.getPageCount(inputPath, signal);
+        if (pageCount > MAX_ADOBE_INPUT_PAGES) {
+          throw new AppError('TOO_MANY_PAGES');
+        }
       }
 
-      const filePath = await repository.compress(inputPath, options.level, outputPaths, signal);
+      const filePath = await repository.compress(
+        inputPath,
+        options.level,
+        engine,
+        outputPaths,
+        signal,
+      );
       return {
         filePath,
         fileName: toCompressedFileName(originalFileName),

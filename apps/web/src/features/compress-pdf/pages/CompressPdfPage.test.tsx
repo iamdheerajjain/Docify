@@ -35,7 +35,10 @@ describe('CompressPdfPage', () => {
 
     const callArgs = uploadSpy.mock.calls[0]?.[0];
     expect(callArgs?.path).toBe('/compress-pdf');
-    expect(JSON.parse(String(callArgs?.formData.get('options')))).toEqual({ level: 'high' });
+    expect(JSON.parse(String(callArgs?.formData.get('options')))).toEqual({
+      level: 'high',
+      engine: 'local',
+    });
     expect(screen.getByText('Original size')).toBeInTheDocument();
     expect(screen.getByText('Compressed size')).toBeInTheDocument();
   });

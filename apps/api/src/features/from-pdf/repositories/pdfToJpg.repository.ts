@@ -29,15 +29,17 @@ export function createPdfToJpgRepository(deps: PdfToJpgRepositoryDeps): PdfToJpg
     async convert(
       inputPath: string,
       dpi: PdfToJpgOptions['dpi'],
+      format: PdfToJpgOptions['format'],
       outputPaths: FromPdfOutputProvider,
       signal: AbortSignal,
     ): Promise<{ readonly filePath: string; readonly count: number }> {
-      const imagesDir = join(outputPaths.dir, 'jpg-pages');
+      const imagesDir = join(outputPaths.dir, 'pdf-pages');
       await mkdir(imagesDir, { recursive: true });
       const imageFiles = await deps.pdfToJpg.convert({
         inputPath,
         outputDir: imagesDir,
         dpi,
+        format,
         signal,
       });
 
@@ -48,7 +50,7 @@ export function createPdfToJpgRepository(deps: PdfToJpgRepositoryDeps): PdfToJpg
       const zipPath = outputPaths.createFilePath('zip');
       const entries = imageFiles.map((filePath, index) => ({
         filePath,
-        name: `page-${padPageNumber(index + 1, imageFiles.length)}.jpg`,
+        name: `page-${padPageNumber(index + 1, imageFiles.length)}.${format}`,
       }));
       await createZipArchive(entries, zipPath, signal);
 

@@ -11,7 +11,7 @@ function renderInRouter(ui: React.ReactElement) {
 }
 
 describe('tool-catalog pages', () => {
-  it('renders HomePage with all three tool groups and all 13 tools', () => {
+  it('renders HomePage with all six tool groups and key tools', () => {
     renderInRouter(<HomePage />);
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
@@ -19,7 +19,10 @@ describe('tool-catalog pages', () => {
     );
     expect(screen.getByRole('heading', { name: 'Convert to PDF' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Convert from PDF' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Organize PDF' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Organize & Pages' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Edit & Optimize' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Security & Privacy' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Images & Utilities' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Merge PDF/i })).toHaveAttribute('href', '/merge-pdf');
     expect(screen.getByRole('link', { name: /JPG to PDF/i })).toHaveAttribute(
       'href',

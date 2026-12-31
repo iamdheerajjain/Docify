@@ -11,6 +11,7 @@ export const CONVERSION_MESSAGES = {
   serverWaking: 'The server is waking up. This can take about a minute.',
   processedByServer: 'Processed on our server. Deleted after conversion.',
   processedByAdobe: 'Processed by Adobe PDF Services. Deleted after conversion.',
+  processedByBrowser: 'Processed locally in your browser. Your files never leave your device.',
 } as const;
 
 export const SERVER_WAKE_DELAY_MS = 3000;

@@ -12,7 +12,21 @@ import type { OfficeToPdfEngine } from '../engine.types';
 import { safeDeleteAsset, withAdobeRetry } from './adobeErrors';
 
 const OFFICE_MIME_TYPES: Readonly<
-  Record<'doc' | 'docx' | 'ppt' | 'pptx' | 'xls' | 'xlsx', MimeType>
+  Record<
+    | 'doc'
+    | 'docx'
+    | 'ppt'
+    | 'pptx'
+    | 'xls'
+    | 'xlsx'
+    | 'rtf'
+    | 'txt'
+    | 'bmp'
+    | 'gif'
+    | 'tiff'
+    | 'tif',
+    MimeType
+  >
 > = {
   doc: MimeType.DOC,
   docx: MimeType.DOCX,
@@ -20,6 +34,12 @@ const OFFICE_MIME_TYPES: Readonly<
   pptx: MimeType.PPTX,
   xls: MimeType.XLS,
   xlsx: MimeType.XLSX,
+  rtf: MimeType.RTF,
+  txt: MimeType.TXT,
+  bmp: MimeType.BMP,
+  gif: MimeType.GIF,
+  tiff: MimeType.TIFF,
+  tif: MimeType.TIFF,
 };
 
 export function createAdobeCreatePdfEngine(getClient: () => PDFServices): OfficeToPdfEngine {

@@ -25,12 +25,12 @@ describe('compressPdfService', () => {
     const result = await service.compressPdf({
       inputPath: '/tmp/in.pdf',
       originalFileName: 'brochure.pdf',
-      options: { level: 'high' },
+      options: { level: 'high', engine: 'adobe' },
       outputPaths,
       signal,
     });
 
-    expect(repo.compress).toHaveBeenCalledWith('/tmp/in.pdf', 'high', outputPaths, signal);
+    expect(repo.compress).toHaveBeenCalledWith('/tmp/in.pdf', 'high', 'adobe', outputPaths, signal);
     expect(result.fileName).toBe('brochure-compressed.pdf');
     expect(result.contentType).toBe('application/pdf');
   });
@@ -43,7 +43,7 @@ describe('compressPdfService', () => {
       service.compressPdf({
         inputPath: '/tmp/in.pdf',
         originalFileName: 'locked.pdf',
-        options: { level: 'medium' },
+        options: { level: 'medium', engine: 'adobe' },
         outputPaths,
         signal,
       }),
@@ -61,7 +61,7 @@ describe('compressPdfService', () => {
       service.compressPdf({
         inputPath: '/tmp/in.pdf',
         originalFileName: 'huge.pdf',
-        options: { level: 'low' },
+        options: { level: 'low', engine: 'adobe' },
         outputPaths,
         signal,
       }),

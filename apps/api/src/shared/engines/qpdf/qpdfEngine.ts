@@ -3,7 +3,16 @@ import { join } from 'node:path';
 
 import { AppError } from '@/shared/errors/AppError';
 import { runBinary } from '@/shared/utils/runBinary';
-import type { PdfInspectEngine, PdfMergeEngine, PdfSplitEngine } from '../engine.types';
+import type {
+  PdfInspectEngine,
+  PdfLinearizeEngine,
+  PdfMergeEngine,
+  PdfProtectEngine,
+  PdfRepairEngine,
+  PdfRotateEngine,
+  PdfSplitEngine,
+  PdfUnlockEngine,
+} from '../engine.types';
 
 const QPDF_OK_AND_WARNING_CODES = [0, 3] as const;
 const QPDF_ENCRYPTION_CHECK_CODES = [0, 2] as const;
@@ -94,6 +103,109 @@ export function createQpdfInspectEngine(): PdfInspectEngine {
         }
         throw new AppError('CORRUPT_FILE', { cause: error });
       }
+    },
+  };
+}
+
+export function createQpdfRepairEngine(): PdfRepairEngine {
+  return {
+    async repair({ inputPath, outputPath, signal }): Promise<void> {
+      try {
+        await runBinary('qpdf', [inputPath, outputPath], {
+          signal,
+          allowedExitCodes: QPDF_OK_AND_WARNING_CODES,
+        });
+      } catch (error) {
+        if (error instanceof AppError && error.code === 'TIMEOUT') {
+          throw error;
+        }
+        // Fallback to Ghostscript pdfwrite for severely broken streams/xref tables.
+        await runBinary(
+          'gs',
+          [
+            '-dSAFER',
+            '-dBATCH',
+            '-dNOPAUSE',
+            '-sDEVICE=pdfwrite',
+            '-dPDFSETTINGS=/prepress',
+            `-sOutputFile=${outputPath}`,
+            inputPath,
+          ],
+          { signal },
+        );
+      }
+    },
+  };
+}
+
+export function createQpdfLinearizeEngine(): PdfLinearizeEngine {
+  return {
+    async linearize({ inputPath, outputPath, signal }): Promise<void> {
+      await runBinary('qpdf', ['--linearize', inputPath, outputPath], {
+        signal,
+        allowedExitCodes: QPDF_OK_AND_WARNING_CODES,
+      });
+    },
+  };
+}
+
+export function createQpdfProtectEngine(): PdfProtectEngine {
+  return {
+    async protect({
+      inputPath,
+      outputPath,
+      userPassword,
+      ownerPassword,
+      allowPrint,
+      allowCopy,
+      signal,
+    }): Promise<void> {
+      const effectiveOwner = ownerPassword?.trim() ? ownerPassword.trim() : userPassword;
+      const args = [
+        '--encrypt',
+        userPassword,
+        effectiveOwner,
+        '256',
+        `--print=${allowPrint ? 'full' : 'none'}`,
+        `--extract=${allowCopy ? 'y' : 'n'}`,
+        '--',
+        inputPath,
+        outputPath,
+      ];
+      await runBinary('qpdf', args, {
+        signal,
+        allowedExitCodes: QPDF_OK_AND_WARNING_CODES,
+      });
+    },
+  };
+}
+
+export function createQpdfUnlockEngine(): PdfUnlockEngine {
+  return {
+    async unlock({ inputPath, outputPath, password, signal }): Promise<void> {
+      try {
+        await runBinary('qpdf', [`--password=${password}`, '--decrypt', inputPath, outputPath], {
+          signal,
+          allowedExitCodes: QPDF_OK_AND_WARNING_CODES,
+        });
+      } catch (error) {
+        if (error instanceof AppError && error.code === 'TIMEOUT') {
+          throw error;
+        }
+        throw new AppError('WRONG_PASSWORD', { cause: error });
+      }
+    },
+  };
+}
+
+export function createQpdfRotateEngine(): PdfRotateEngine {
+  return {
+    async rotate({ inputPath, outputPath, angle, ranges, signal }): Promise<void> {
+      const targetRange = ranges.trim() || '1-z';
+      await runBinary('qpdf', [inputPath, outputPath, `--rotate=+${angle}:${targetRange}`], {
+        signal,
+        allowedExitCodes: QPDF_OK_AND_WARNING_CODES,
+      });
     },
   };
 }

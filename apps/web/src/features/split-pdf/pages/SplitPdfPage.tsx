@@ -8,6 +8,7 @@ import {
   ConversionProgress,
   ConversionResult,
   FileDropzone,
+  PdfThumbnailGrid,
   SelectedFileList,
   ToolPageShell,
   useConversionJob,
@@ -65,6 +66,8 @@ export default function SplitPdfPage() {
     selection.clearFiles();
   };
 
+  const activeFile = selection.items[0]?.file ?? null;
+
   return (
     <ToolPageShell tool={SPLIT_TOOL} statusMessage={statusMessage}>
       {selection.validationError ? (
@@ -88,6 +91,15 @@ export default function SplitPdfPage() {
             onModeChange={splitOptions.setMode}
             onRangesChange={splitOptions.setRanges}
           />
+          {activeFile && splitOptions.mode === 'ranges' ? (
+            <PdfThumbnailGrid
+              file={activeFile}
+              mode="split"
+              onSelectionChange={(next) => {
+                if (next) splitOptions.setRanges(next);
+              }}
+            />
+          ) : null}
           <Button
             type="button"
             size="lg"

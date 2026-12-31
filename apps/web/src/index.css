@@ -15,14 +15,14 @@
 @theme inline {
   --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);
-  --text-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.85rem);
-  --text-sm: clamp(0.85rem, 0.8rem + 0.18vw, 0.96rem);
-  --text-base: clamp(0.95rem, 0.9rem + 0.22vw, 1.08rem);
-  --text-lg: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
-  --text-xl: clamp(1.2rem, 1.08rem + 0.5vw, 1.5rem);
-  --text-2xl: clamp(1.4rem, 1.2rem + 0.85vw, 1.9rem);
-  --text-3xl: clamp(1.7rem, 1.4rem + 1.2vw, 2.35rem);
-  --text-4xl: clamp(2rem, 1.55rem + 1.8vw, 3rem);
+  --text-xs: clamp(0.75rem, 0.72rem + 0.12vw, 0.875rem);
+  --text-sm: clamp(0.85rem, 0.81rem + 0.16vw, 0.975rem);
+  --text-base: clamp(0.95rem, 0.9rem + 0.2vw, 1.1rem);
+  --text-lg: clamp(1.0625rem, 0.99rem + 0.3vw, 1.25rem);
+  --text-xl: clamp(1.18rem, 1.08rem + 0.45vw, 1.5rem);
+  --text-2xl: clamp(1.38rem, 1.2rem + 0.75vw, 1.9rem);
+  --text-3xl: clamp(1.65rem, 1.38rem + 1.1vw, 2.35rem);
+  --text-4xl: clamp(1.9rem, 1.5rem + 1.6vw, 3rem);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -51,6 +51,7 @@
 }
 
 :root {
+  color-scheme: light;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -73,6 +74,7 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -105,38 +107,59 @@
   }
   html {
     @apply font-sans;
+    font-size: clamp(14px, 0.78rem + 0.16vw + 0.12dvh, 20px);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+  body {
+    overflow-x: clip;
   }
 }
 
 @layer components {
   .app-container {
     width: 100%;
-    max-width: min(94vw, 100rem);
+    max-width: min(94vw, 110rem);
     margin-inline: auto;
-    padding-inline: clamp(1rem, 3vw, 3rem);
+    padding-inline: clamp(0.875rem, 2.8vw, 3rem);
   }
 
   .tool-container {
     width: 100%;
-    max-width: min(94vw, 68rem);
+    max-width: min(94vw, 72rem);
     margin-inline: auto;
-    padding-inline: clamp(1rem, 3vw, 2.5rem);
+    padding-inline: clamp(0.875rem, 2.8vw, 2.5rem);
   }
 
   .prose-container {
     width: 100%;
-    max-width: min(94vw, 64rem);
+    max-width: min(94vw, 66rem);
     margin-inline: auto;
-    padding-inline: clamp(1rem, 3vw, 2.5rem);
+    padding-inline: clamp(0.875rem, 2.8vw, 2.5rem);
   }
 
   .page-y {
-    padding-block: clamp(1.5rem, 4dvh, 4rem);
+    padding-block: clamp(1.25rem, 3.8dvh, 4rem);
   }
 
   .tool-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16.5rem), 1fr));
-    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(min(100%, clamp(13.5rem, 12.5rem + 4vw, 19rem)), 1fr)
+    );
+    gap: clamp(0.625rem, 1.4vw, 1.25rem);
+  }
+
+  @media (max-height: 620px) {
+    .page-y {
+      padding-block: clamp(0.875rem, 2.5dvh, 1.75rem);
+    }
   }
 }

@@ -1,6 +1,7 @@
 export * from './constants/errorCodes';
 export * from './constants/limits';
 export * from './schemas/compressPdf.schema';
+export * from './schemas/extraTools.schema';
 export * from './schemas/htmlToPdf.schema';
 export * from './schemas/imageToPdf.schema';
 export * from './schemas/pdfExport.schema';

@@ -1,8 +1,9 @@
 import { rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
+import type { CompressPdfOptions } from '@repo/shared';
 
 import { runBinary } from '@/shared/utils/runBinary';
-import type { PdfToPdfaEngine } from '../engine.types';
+import type { PdfGrayscaleEngine, PdfLocalCompressEngine, PdfToPdfaEngine } from '../engine.types';
 
 const DEFAULT_SRGB_ICC_PATH = '/usr/share/color/icc/ghostscript/srgb.icc';
 
@@ -67,6 +68,63 @@ export function createGhostscriptPdfaEngine(
       } finally {
         await rm(pdfaDefPath, { force: true });
       }
+    },
+  };
+}
+
+export function createGhostscriptGrayscaleEngine(): PdfGrayscaleEngine {
+  return {
+    async convert({ inputPath, outputPath, signal }): Promise<void> {
+      await runBinary(
+        'gs',
+        [
+          '-dSAFER',
+          '-dBATCH',
+          '-dNOPAUSE',
+          '-sDEVICE=pdfwrite',
+          '-sColorConversionStrategy=Gray',
+          '-dProcessColorModel=/DeviceGray',
+          '-dCompatibilityLevel=1.4',
+          `-sOutputFile=${outputPath}`,
+          inputPath,
+        ],
+        { signal },
+      );
+    },
+  };
+}
+
+function mapCompressLevelToGsPreset(level: CompressPdfOptions['level']): string {
+  switch (level) {
+    case 'high':
+      return '/screen';
+    case 'low':
+      return '/printer';
+    case 'medium':
+    default:
+      return '/ebook';
+  }
+}
+
+export function createGhostscriptLocalCompressEngine(): PdfLocalCompressEngine {
+  return {
+    async compress({ inputPath, outputPath, level, signal }): Promise<void> {
+      const preset = mapCompressLevelToGsPreset(level);
+      await runBinary(
+        'gs',
+        [
+          '-dSAFER',
+          '-dBATCH',
+          '-dNOPAUSE',
+          '-dQUIET',
+          '-sDEVICE=pdfwrite',
+          '-dCompatibilityLevel=1.4',
+          `-dPDFSETTINGS=${preset}`,
+          `-sOutputFile=${outputPath}`,
+          inputPath,
+        ],
+        { signal },
+      );
     },
   };
 }

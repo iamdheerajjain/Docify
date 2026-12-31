@@ -77,7 +77,12 @@ export default function PdfToJpgPage() {
       {job.state.status === 'selected' ? (
         <div className="space-y-4">
           <SelectedFileList items={selection.items} onRemove={selection.removeFile} />
-          <PdfToJpgOptionsForm dpi={jpgOptions.dpi} onDpiChange={jpgOptions.setDpi} />
+          <PdfToJpgOptionsForm
+            dpi={jpgOptions.dpi}
+            onDpiChange={jpgOptions.setDpi}
+            format={jpgOptions.format}
+            onFormatChange={jpgOptions.setFormat}
+          />
           <Button
             type="button"
             size="lg"
@@ -105,7 +110,12 @@ export default function PdfToJpgPage() {
         <div className="space-y-4">
           <ConversionError error={job.state.error} onRetry={handleSubmit} />
           <SelectedFileList items={selection.items} onRemove={selection.removeFile} />
-          <PdfToJpgOptionsForm dpi={jpgOptions.dpi} onDpiChange={jpgOptions.setDpi} />
+          <PdfToJpgOptionsForm
+            dpi={jpgOptions.dpi}
+            onDpiChange={jpgOptions.setDpi}
+            format={jpgOptions.format}
+            onFormatChange={jpgOptions.setFormat}
+          />
         </div>
       ) : null}
     </ToolPageShell>

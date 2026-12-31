@@ -33,14 +33,152 @@ export function createMockEngines(): EngineRegistry {
       },
     },
     pdfToJpg: {
-      async convert({ outputDir }) {
-        const firstImage = join(outputDir, 'page-1.jpg');
+      async convert({ outputDir, format = 'jpg' }) {
+        const firstImage = join(outputDir, `page-1.${format}`);
         await writeFile(firstImage, MOCK_JPG_BYTES);
         return [firstImage];
       },
     },
+    pdfToText: {
+      async extractText({ outputPath }) {
+        await writeFile(outputPath, 'Mock extracted PDF text\n', 'utf8');
+      },
+    },
+    extractImages: {
+      async extract({ outputDir }) {
+        const img = join(outputDir, 'image-000.png');
+        await writeFile(img, MOCK_JPG_BYTES);
+        return [img];
+      },
+    },
+    imageConverter: {
+      async convert({ outputPath }) {
+        await writeFile(outputPath, MOCK_JPG_BYTES);
+      },
+    },
     pdfToPdfa: {
       async convert({ outputPath }) {
+        await writeFile(outputPath, MOCK_PDF_BYTES);
+      },
+    },
+    pdfGrayscale: {
+      async convert({ outputPath }) {
+        await writeFile(outputPath, MOCK_PDF_BYTES);
+      },
+    },
+    pdfRepair: {
+      async repair({ outputPath }) {
+        await writeFile(outputPath, MOCK_PDF_BYTES);
+      },
+    },
+    pdfLinearize: {
+      async linearize({ outputPath }) {
+        await writeFile(outputPath, MOCK_PDF_BYTES);
+      },
+    },
+    pdfProtect: {
+      async protect({ outputPath }) {
+        await writeFile(outputPath, MOCK_PDF_BYTES);
+      },
+    },
+    pdfUnlock: {
+      async unlock({ outputPath }) {
+        await writeFile(outputPath, MOCK_PDF_BYTES);
+      },
+    },
+    pdfRotate: {
+      async rotate({ outputPath }) {
+        await writeFile(outputPath, MOCK_PDF_BYTES);
+      },
+    },
+    pdfLocalCompress: {
+      async compress({ outputPath }) {
+        await writeFile(outputPath, MOCK_PDF_BYTES);
+      },
+    },
+    pdfWatermark: {
+      async applyOverlay({ outputPath }) {
+        await writeFile(outputPath, MOCK_PDF_BYTES);
+      },
+    },
+    pdfStripMetadata: {
+      async strip({ outputPath }) {
+        await writeFile(outputPath, MOCK_PDF_BYTES);
+      },
+    },
+    pdfToLongImage: {
+      async convert({ outputPath }) {
+        await writeFile(outputPath, MOCK_JPG_BYTES);
+      },
+    },
+    svgToImage: {
+      async convert({ outputPath }) {
+        await writeFile(outputPath, MOCK_JPG_BYTES);
+      },
+    },
+    pdfSign: {
+      async sign({ outputPath }) {
+        await writeFile(outputPath, MOCK_PDF_BYTES);
+      },
+    },
+    pdfCrop: {
+      async crop({ outputPath }) {
+        await writeFile(outputPath, MOCK_PDF_BYTES);
+      },
+    },
+    pdfNup: {
+      async createNup({ outputPath }) {
+        await writeFile(outputPath, MOCK_PDF_BYTES);
+      },
+    },
+    pdfResize: {
+      async resize({ outputPath }) {
+        await writeFile(outputPath, MOCK_PDF_BYTES);
+      },
+    },
+    pdfFlatten: {
+      async flatten({ outputPath }) {
+        await writeFile(outputPath, MOCK_PDF_BYTES);
+      },
+    },
+    pdfMetadataInspect: {
+      async inspect() {
+        return {
+          pageCount: 1,
+          pdfVersion: '1.4',
+          fileSizeBytes: MOCK_PDF_BYTES.length,
+          pageSize: '595.28 x 841.89 pts (A4)',
+          encrypted: false,
+          linearized: false,
+          title: '',
+          author: '',
+          subject: '',
+          keywords: '',
+          creator: 'Docify Mock',
+          producer: 'Docify Mock',
+          creationDate: '',
+          modDate: '',
+          fonts: [],
+        };
+      },
+    },
+    pdfEditMetadata: {
+      async editMetadata({ outputPath }) {
+        await writeFile(outputPath, MOCK_PDF_BYTES);
+      },
+    },
+    pdfPagePreview: {
+      async renderPage({ outputPath }) {
+        await writeFile(outputPath, MOCK_JPG_BYTES);
+      },
+    },
+    pdfRedact: {
+      async redact({ outputPath }) {
+        await writeFile(outputPath, MOCK_PDF_BYTES);
+      },
+    },
+    pdfCompare: {
+      async compare({ outputPath }) {
         await writeFile(outputPath, MOCK_PDF_BYTES);
       },
     },
@@ -62,6 +200,16 @@ export function createMockEngines(): EngineRegistry {
     pdfExport: {
       async exportPdf({ outputPath }) {
         await writeFile(outputPath, MOCK_ZIP_BYTES);
+      },
+    },
+    pdfOcr: {
+      async ocr({ outputPath }) {
+        await writeFile(outputPath, MOCK_PDF_BYTES);
+      },
+    },
+    pdfAutotag: {
+      async autotag({ outputPath }) {
+        await writeFile(outputPath, MOCK_PDF_BYTES);
       },
     },
     pdfCompress: {

@@ -13,7 +13,9 @@ function getNormalizedExtension(fileName: string): string {
 }
 
 function normalizeExpectedExtension(ext: string): string {
-  return ext === 'jpeg' ? 'jpg' : ext;
+  if (ext === 'jpeg') return 'jpg';
+  if (ext === 'tiff') return 'tif';
+  return ext;
 }
 
 async function isValidUtf8Html(filePath: string): Promise<boolean> {
@@ -50,9 +52,23 @@ export function createValidateFileTypeMiddleware(
           return;
         }
 
-        if (claimedExt === 'html') {
+        if (
+          claimedExt === 'html' ||
+          claimedExt === 'txt' ||
+          claimedExt === 'md' ||
+          claimedExt === 'markdown'
+        ) {
           const valid = await isValidUtf8Html(file.path);
           if (!valid) {
+            next(new AppError('UNSUPPORTED_TYPE'));
+            return;
+          }
+          continue;
+        }
+
+        if (claimedExt === 'svg') {
+          const raw = await readFile(file.path, 'utf8');
+          if (!raw.toLowerCase().includes('<svg') || raw.includes('\0')) {
             next(new AppError('UNSUPPORTED_TYPE'));
             return;
           }

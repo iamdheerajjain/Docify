@@ -33,7 +33,7 @@ describe('option schemas', () => {
   });
 
   it('parses pdfToJpg defaults and validates dpi choices', () => {
-    expect(pdfToJpgOptionsSchema.parse({})).toEqual({ dpi: 150 });
+    expect(pdfToJpgOptionsSchema.parse({})).toEqual({ dpi: 150, format: 'jpg' });
     expect(pdfToJpgOptionsSchema.safeParse({ dpi: 96 }).success).toBe(true);
     expect(pdfToJpgOptionsSchema.safeParse({ dpi: 200 }).success).toBe(true);
     expect(pdfToJpgOptionsSchema.safeParse({ dpi: 300 }).success).toBe(false);
@@ -64,7 +64,7 @@ describe('option schemas', () => {
   });
 
   it('parses compressPdf defaults and rejects unknown keys', () => {
-    expect(compressPdfOptionsSchema.parse({})).toEqual({ level: 'medium' });
+    expect(compressPdfOptionsSchema.parse({})).toEqual({ level: 'medium', engine: 'local' });
     expect(compressPdfOptionsSchema.safeParse({ level: 'low' }).success).toBe(true);
     expect(compressPdfOptionsSchema.safeParse({ level: 'high' }).success).toBe(true);
     expect(compressPdfOptionsSchema.safeParse({ level: 'extreme' }).success).toBe(false);

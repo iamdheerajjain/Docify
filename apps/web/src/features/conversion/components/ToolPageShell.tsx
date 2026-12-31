@@ -14,10 +14,13 @@ export interface ToolPageShellProps {
 
 export function ToolPageShell({ tool, statusMessage = '', children }: ToolPageShellProps) {
   const { isWaking } = useServerHealth();
+  const isBrowserTool = tool.processedBy === 'browser';
   const processingNotice =
-    tool.processedBy === 'adobe'
-      ? CONVERSION_MESSAGES.processedByAdobe
-      : CONVERSION_MESSAGES.processedByServer;
+    tool.processedBy === 'browser'
+      ? CONVERSION_MESSAGES.processedByBrowser
+      : tool.processedBy === 'adobe'
+        ? CONVERSION_MESSAGES.processedByAdobe
+        : CONVERSION_MESSAGES.processedByServer;
 
   return (
     <div className="tool-container page-y">
@@ -34,7 +37,7 @@ export function ToolPageShell({ tool, statusMessage = '', children }: ToolPageSh
       </div>
 
       <div className="sm:bg-card sm:border-border space-y-5 sm:rounded-xl sm:border sm:p-[clamp(1.25rem,2.5vw,2rem)]">
-        {isWaking ? <ServerWakingNotice /> : null}
+        {!isBrowserTool && isWaking ? <ServerWakingNotice /> : null}
         {children}
       </div>
 

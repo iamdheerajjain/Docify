@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router';
 
 import { useServerHealth } from '@/features/conversion';
+import { OfflineBanner } from './components/OfflineBanner';
 import { SiteFooter } from './components/SiteFooter';
 import { SiteHeader } from './components/SiteHeader';
 
@@ -16,6 +17,7 @@ export function RootLayout() {
         Skip to main content
       </a>
       <SiteHeader />
+      <OfflineBanner />
       <main id="main-content" className="flex-1">
         <Outlet />
       </main>

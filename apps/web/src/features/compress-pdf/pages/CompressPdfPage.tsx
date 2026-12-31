@@ -87,6 +87,8 @@ export default function CompressPdfPage() {
           <CompressionLevelPicker
             level={compressionOptions.level}
             onChange={compressionOptions.setLevel}
+            engine={compressionOptions.engine}
+            onEngineChange={compressionOptions.setEngine}
           />
           <Button
             type="button"
@@ -126,6 +128,8 @@ export default function CompressPdfPage() {
           <CompressionLevelPicker
             level={compressionOptions.level}
             onChange={compressionOptions.setLevel}
+            engine={compressionOptions.engine}
+            onEngineChange={compressionOptions.setEngine}
           />
         </div>
       ) : null}

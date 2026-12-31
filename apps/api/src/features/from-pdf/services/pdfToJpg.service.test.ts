@@ -24,7 +24,7 @@ describe('pdfToJpgService', () => {
 
     const result = await service.convertPdf({
       inputPath: '/tmp/in.pdf',
-      options: { dpi: 150 },
+      options: { dpi: 150, format: 'jpg' },
       outputPaths,
       signal,
     });
@@ -42,7 +42,7 @@ describe('pdfToJpgService', () => {
 
     const result = await service.convertPdf({
       inputPath: '/tmp/in.pdf',
-      options: { dpi: 200 },
+      options: { dpi: 200, format: 'jpg' },
       outputPaths,
       signal,
     });
@@ -58,7 +58,7 @@ describe('pdfToJpgService', () => {
     await expect(
       service.convertPdf({
         inputPath: '/tmp/in.pdf',
-        options: { dpi: 96 },
+        options: { dpi: 96, format: 'jpg' },
         outputPaths,
         signal,
       }),
@@ -74,7 +74,7 @@ describe('pdfToJpgService', () => {
     await expect(
       service.convertPdf({
         inputPath: '/tmp/in.pdf',
-        options: { dpi: 150 },
+        options: { dpi: 150, format: 'jpg' },
         outputPaths,
         signal,
       }),

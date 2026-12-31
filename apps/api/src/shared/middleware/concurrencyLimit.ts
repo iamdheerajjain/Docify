@@ -15,7 +15,7 @@ export function createConcurrencyLimiter(options?: ConcurrencyLimitOptions): Req
   let active = 0;
   const queue: Array<() => void> = [];
 
-  return (_req: Request, res: Response, next: NextFunction): void => {
+  return (req: Request, res: Response, next: NextFunction): void => {
     let released = false;
 
     const release = (): void => {
@@ -34,6 +34,7 @@ export function createConcurrencyLimiter(options?: ConcurrencyLimitOptions): Req
       active += 1;
       res.once('finish', release);
       res.once('close', release);
+      req.once('aborted', release);
       next();
     };
 

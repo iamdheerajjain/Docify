@@ -2,6 +2,7 @@ import type { ToolDefinition } from '@repo/shared';
 import { useCallback, useState } from 'react';
 
 import type { SelectedFileItem } from '../types/conversion.types';
+import { consumePendingPipelineFile } from '../utils/pipelineStore';
 import { validateFiles } from '../utils/validateFiles';
 
 function createFileId(): string {
@@ -22,7 +23,17 @@ export interface UseFileSelectionResult {
 }
 
 export function useFileSelection(tool: ToolDefinition): UseFileSelectionResult {
-  const [items, setItems] = useState<readonly SelectedFileItem[]>([]);
+  const [items, setItems] = useState<readonly SelectedFileItem[]>(() => {
+    const pending = consumePendingPipelineFile(tool.slug);
+    if (!pending) {
+      return [];
+    }
+    const result = validateFiles([pending], 0, tool);
+    if (result.accepted.length === 0) {
+      return [];
+    }
+    return result.accepted.map((file) => ({ id: createFileId(), file }));
+  });
   const [validationError, setValidationError] = useState<string | null>(null);
 
   const addFiles = useCallback(

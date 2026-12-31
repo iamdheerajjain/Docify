@@ -36,6 +36,14 @@ export const ERROR_DEFINITIONS = {
     status: 422,
     message: 'This file is password protected. Remove the password and try again.',
   },
+  WRONG_PASSWORD: {
+    status: 422,
+    message: 'The password is incorrect. Check it and try again.',
+  },
+  NO_IMAGES_FOUND: {
+    status: 422,
+    message: 'No embedded images were found in this PDF.',
+  },
   CORRUPT_FILE: {
     status: 422,
     message: 'This file could not be read. It may be damaged.',
@@ -77,6 +85,8 @@ export const ERROR_CODES = [
   'INVALID_OPTIONS',
   'INVALID_PAGE_RANGE',
   'PASSWORD_PROTECTED',
+  'WRONG_PASSWORD',
+  'NO_IMAGES_FOUND',
   'CORRUPT_FILE',
   'QUOTA_EXCEEDED',
   'RATE_LIMITED',

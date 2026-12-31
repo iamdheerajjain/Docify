@@ -1,6 +1,7 @@
 import { Router } from 'express';
 
 import { createCompressPdfFeature } from '@/features/compress-pdf';
+import { createExtraToolsFeature } from '@/features/extra-tools';
 import { createFromPdfFeature } from '@/features/from-pdf';
 import { createHealthRouter } from '@/features/health';
 import { createMergePdfFeature } from '@/features/merge-pdf';
@@ -51,6 +52,14 @@ export function createApiRouter(engines: EngineRegistry): Router {
   router.use(
     '/compress-pdf',
     createCompressPdfFeature({
+      engines,
+      rateLimiter,
+      concurrencyLimiter,
+    }),
+  );
+  router.use(
+    '/tools',
+    createExtraToolsFeature({
       engines,
       rateLimiter,
       concurrencyLimiter,

@@ -1,11 +1,14 @@
 export { convertFiles } from './api/convert.api';
 export type { ConvertFilesRequest, ConvertFilesResponse } from './api/convert.api';
 export { fetchHealth } from './api/health.api';
+export { convertSingleToolFile, fetchPdfPagePreview, inspectPdfFile } from './api/pdfTools.api';
 export { ConversionError } from './components/ConversionError';
 export { ConversionProgress } from './components/ConversionProgress';
 export { ConversionResult } from './components/ConversionResult';
 export { FileDropzone } from './components/FileDropzone';
 export { MiddleTruncatedName } from './components/MiddleTruncatedName';
+export { PdfThumbnailGrid } from './components/PdfThumbnailGrid';
+export type { PdfThumbnailGridProps } from './components/PdfThumbnailGrid';
 export { SelectedFileList } from './components/SelectedFileList';
 export { ServerWakingNotice } from './components/ServerWakingNotice';
 export { ToolPageShell } from './components/ToolPageShell';
@@ -23,6 +26,7 @@ export type {
 } from './types/conversion.types';
 export { formatBytes } from './utils/formatBytes';
 export { getDownloadName } from './utils/getDownloadName';
+export { consumePendingPipelineFile, setPendingPipelineFile } from './utils/pipelineStore';
 export {
   buildAcceptAttribute,
   formatAcceptedTypesLabel,

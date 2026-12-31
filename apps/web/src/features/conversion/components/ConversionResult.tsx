@@ -1,13 +1,63 @@
-import { CheckCircle2, Download } from 'lucide-react';
+import type { ToolSlug } from '@repo/shared';
+import { ArrowRight, CheckCircle2, Download } from 'lucide-react';
 import { useEffect, useRef } from 'react';
+import { useInRouterContext, useNavigate } from 'react-router';
 
 import { Button, buttonVariants } from '@/components/ui/button';
+import { getToolRoute } from '@/constants/routes';
+import { recordRecentJob } from '@/lib/recentHistory';
 import { cn } from '@/lib/utils';
 import { CONVERSION_MESSAGES } from '../constants/messages';
 import { useObjectUrl } from '../hooks/useObjectUrl';
 import type { ConversionResultData } from '../types/conversion.types';
 import { formatBytes } from '../utils/formatBytes';
+import { setPendingPipelineFile } from '../utils/pipelineStore';
 import { MiddleTruncatedName } from './MiddleTruncatedName';
+
+const PIPELINE_PDF_TARGETS: readonly { readonly slug: ToolSlug; readonly label: string }[] = [
+  { slug: 'compress-pdf', label: 'Compress' },
+  { slug: 'protect-pdf', label: 'Protect' },
+  { slug: 'strip-metadata', label: 'Strip Metadata' },
+  { slug: 'watermark-pdf', label: 'Watermark' },
+  { slug: 'sign-pdf', label: 'Sign' },
+  { slug: 'grayscale-pdf', label: 'Grayscale' },
+  { slug: 'linearize-pdf', label: 'Linearize' },
+  { slug: 'rotate-pdf', label: 'Rotate' },
+  { slug: 'organize-pages', label: 'Organize' },
+];
+
+function ContinueWithStrip({ result }: { readonly result: ConversionResultData }) {
+  const navigate = useNavigate();
+
+  const handleContinue = (targetSlug: ToolSlug) => {
+    const file = new File([result.blob], result.fileName, {
+      type: result.blob.type || 'application/pdf',
+    });
+    setPendingPipelineFile(targetSlug, file);
+    void navigate(getToolRoute(targetSlug));
+  };
+
+  return (
+    <div className="border-border space-y-2 border-t pt-4">
+      <p className="text-muted-foreground text-xs font-medium">Continue with this PDF…</p>
+      <div className="flex flex-wrap gap-1.5">
+        {PIPELINE_PDF_TARGETS.map((target) => (
+          <Button
+            key={target.slug}
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => handleContinue(target.slug)}
+            className="h-7 gap-1 px-2.5 text-xs"
+          >
+            <span>{target.label}</span>
+            <ArrowRight className="size-3" aria-hidden="true" />
+          </Button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export interface ConversionResultProps {
   readonly result: ConversionResultData;
@@ -17,10 +67,20 @@ export interface ConversionResultProps {
 export function ConversionResult({ result, onReset }: ConversionResultProps) {
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const downloadUrl = useObjectUrl(result.blob);
+  const inRouter = useInRouterContext();
+  const isPdfResult =
+    result.fileName.toLowerCase().endsWith('.pdf') || result.blob.type === 'application/pdf';
 
   useEffect(() => {
     headingRef.current?.focus();
-  }, []);
+    const pathSlug = window.location.pathname.replace(/^\/+/, '').split('/')[0] ?? 'compress-pdf';
+    recordRecentJob({
+      toolSlug: pathSlug as ToolSlug,
+      toolTitle: document.title.replace(/\s*-\s*Docify\s*$/i, '') || 'Docify',
+      fileName: result.fileName,
+      sizeBytes: result.sizeBytes,
+    });
+  }, [result.fileName, result.sizeBytes]);
 
   return (
     <div className="border-border xs:p-6 space-y-5 rounded-lg border p-4">
@@ -61,6 +121,8 @@ export function ConversionResult({ result, onReset }: ConversionResultProps) {
           {CONVERSION_MESSAGES.convertAnother}
         </Button>
       </div>
+
+      {inRouter && isPdfResult ? <ContinueWithStrip result={result} /> : null}
     </div>
   );
 }

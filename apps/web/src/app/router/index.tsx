@@ -23,6 +23,36 @@ const PdfToPowerpointPage = lazy(() => import('@/features/from-pdf/pages/PdfToPo
 const PdfToExcelPage = lazy(() => import('@/features/from-pdf/pages/PdfToExcelPage'));
 const PdfToPdfaPage = lazy(() => import('@/features/from-pdf/pages/PdfToPdfaPage'));
 const CompressPdfPage = lazy(() => import('@/features/compress-pdf/pages/CompressPdfPage'));
+const PdfToTextPage = lazy(() => import('@/features/extra-tools/pages/PdfToTextPage'));
+const ExtractImagesPage = lazy(() => import('@/features/extra-tools/pages/ExtractImagesPage'));
+const ImageConverterPage = lazy(() => import('@/features/extra-tools/pages/ImageConverterPage'));
+const GrayscalePdfPage = lazy(() => import('@/features/extra-tools/pages/GrayscalePdfPage'));
+const RepairPdfPage = lazy(() => import('@/features/extra-tools/pages/RepairPdfPage'));
+const LinearizePdfPage = lazy(() => import('@/features/extra-tools/pages/LinearizePdfPage'));
+const ProtectPdfPage = lazy(() => import('@/features/extra-tools/pages/ProtectPdfPage'));
+const UnlockPdfPage = lazy(() => import('@/features/extra-tools/pages/UnlockPdfPage'));
+const RotatePdfPage = lazy(() => import('@/features/extra-tools/pages/RotatePdfPage'));
+const OrganizePagesPage = lazy(() => import('@/features/extra-tools/pages/OrganizePagesPage'));
+const PdfToRtfPage = lazy(() => import('@/features/extra-tools/pages/PdfToRtfPage'));
+const MoreToPdfPage = lazy(() => import('@/features/extra-tools/pages/MoreToPdfPage'));
+const OcrPdfPage = lazy(() => import('@/features/extra-tools/pages/OcrPdfPage'));
+const AutotagPdfPage = lazy(() => import('@/features/extra-tools/pages/AutotagPdfPage'));
+const WatermarkPdfPage = lazy(() => import('@/features/extra-tools/pages/WatermarkPdfPage'));
+const MarkdownToPdfPage = lazy(() => import('@/features/extra-tools/pages/MarkdownToPdfPage'));
+const StripMetadataPage = lazy(() => import('@/features/extra-tools/pages/StripMetadataPage'));
+const PdfToLongImagePage = lazy(() => import('@/features/extra-tools/pages/PdfToLongImagePage'));
+const SvgToImagePage = lazy(() => import('@/features/extra-tools/pages/SvgToImagePage'));
+const SignPdfPage = lazy(() => import('@/features/extra-tools/pages/SignPdfPage'));
+const CropPdfPage = lazy(() => import('@/features/extra-tools/pages/CropPdfPage'));
+const NupPdfPage = lazy(() => import('@/features/extra-tools/pages/NupPdfPage'));
+const ResizePdfPage = lazy(() => import('@/features/extra-tools/pages/ResizePdfPage'));
+const FlattenPdfPage = lazy(() => import('@/features/extra-tools/pages/FlattenPdfPage'));
+const InspectPdfPage = lazy(() => import('@/features/extra-tools/pages/InspectPdfPage'));
+const RedactPdfPage = lazy(() => import('@/features/extra-tools/pages/RedactPdfPage'));
+const ComparePdfPage = lazy(() => import('@/features/extra-tools/pages/ComparePdfPage'));
+const ImageEditorPage = lazy(() => import('@/features/extra-tools/pages/ImageEditorPage'));
+const QrGeneratorPage = lazy(() => import('@/features/extra-tools/pages/QrGeneratorPage'));
+const HeicToImagePage = lazy(() => import('@/features/extra-tools/pages/HeicToImagePage'));
 
 function withSuspense(element: React.ReactNode) {
   return <Suspense fallback={<RouteSkeleton />}>{element}</Suspense>;
@@ -61,7 +91,67 @@ export const routeObjects: RouteObject[] = [
       },
       { path: getToolRoute('pdf-to-excel').slice(1), element: withSuspense(<PdfToExcelPage />) },
       { path: getToolRoute('pdf-to-pdfa').slice(1), element: withSuspense(<PdfToPdfaPage />) },
+      { path: getToolRoute('pdf-to-text').slice(1), element: withSuspense(<PdfToTextPage />) },
+      {
+        path: getToolRoute('extract-images').slice(1),
+        element: withSuspense(<ExtractImagesPage />),
+      },
       { path: getToolRoute('compress-pdf').slice(1), element: withSuspense(<CompressPdfPage />) },
+      {
+        path: getToolRoute('image-converter').slice(1),
+        element: withSuspense(<ImageConverterPage />),
+      },
+      {
+        path: getToolRoute('grayscale-pdf').slice(1),
+        element: withSuspense(<GrayscalePdfPage />),
+      },
+      { path: getToolRoute('repair-pdf').slice(1), element: withSuspense(<RepairPdfPage />) },
+      {
+        path: getToolRoute('linearize-pdf').slice(1),
+        element: withSuspense(<LinearizePdfPage />),
+      },
+      { path: getToolRoute('protect-pdf').slice(1), element: withSuspense(<ProtectPdfPage />) },
+      { path: getToolRoute('unlock-pdf').slice(1), element: withSuspense(<UnlockPdfPage />) },
+      { path: getToolRoute('rotate-pdf').slice(1), element: withSuspense(<RotatePdfPage />) },
+      {
+        path: getToolRoute('organize-pages').slice(1),
+        element: withSuspense(<OrganizePagesPage />),
+      },
+      { path: getToolRoute('pdf-to-rtf').slice(1), element: withSuspense(<PdfToRtfPage />) },
+      { path: getToolRoute('more-to-pdf').slice(1), element: withSuspense(<MoreToPdfPage />) },
+      { path: getToolRoute('ocr-pdf').slice(1), element: withSuspense(<OcrPdfPage />) },
+      { path: getToolRoute('autotag-pdf').slice(1), element: withSuspense(<AutotagPdfPage />) },
+      {
+        path: getToolRoute('watermark-pdf').slice(1),
+        element: withSuspense(<WatermarkPdfPage />),
+      },
+      {
+        path: getToolRoute('markdown-to-pdf').slice(1),
+        element: withSuspense(<MarkdownToPdfPage />),
+      },
+      {
+        path: getToolRoute('strip-metadata').slice(1),
+        element: withSuspense(<StripMetadataPage />),
+      },
+      {
+        path: getToolRoute('pdf-to-long-image').slice(1),
+        element: withSuspense(<PdfToLongImagePage />),
+      },
+      {
+        path: getToolRoute('svg-to-image').slice(1),
+        element: withSuspense(<SvgToImagePage />),
+      },
+      { path: getToolRoute('sign-pdf').slice(1), element: withSuspense(<SignPdfPage />) },
+      { path: getToolRoute('crop-pdf').slice(1), element: withSuspense(<CropPdfPage />) },
+      { path: getToolRoute('nup-pdf').slice(1), element: withSuspense(<NupPdfPage />) },
+      { path: getToolRoute('resize-pdf').slice(1), element: withSuspense(<ResizePdfPage />) },
+      { path: getToolRoute('flatten-pdf').slice(1), element: withSuspense(<FlattenPdfPage />) },
+      { path: getToolRoute('inspect-pdf').slice(1), element: withSuspense(<InspectPdfPage />) },
+      { path: getToolRoute('redact-pdf').slice(1), element: withSuspense(<RedactPdfPage />) },
+      { path: getToolRoute('compare-pdf').slice(1), element: withSuspense(<ComparePdfPage />) },
+      { path: getToolRoute('image-editor').slice(1), element: withSuspense(<ImageEditorPage />) },
+      { path: getToolRoute('qr-generator').slice(1), element: withSuspense(<QrGeneratorPage />) },
+      { path: getToolRoute('heic-to-image').slice(1), element: withSuspense(<HeicToImagePage />) },
       { path: '*', element: withSuspense(<NotFoundPage />) },
     ],
   },

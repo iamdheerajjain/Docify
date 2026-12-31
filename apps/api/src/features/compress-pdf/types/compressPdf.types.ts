@@ -24,6 +24,7 @@ export interface CompressPdfRepository {
   compress(
     inputPath: string,
     level: CompressPdfOptions['level'],
+    engine: CompressPdfOptions['engine'],
     outputPaths: CompressOutputProvider,
     signal: AbortSignal,
   ): Promise<string>;

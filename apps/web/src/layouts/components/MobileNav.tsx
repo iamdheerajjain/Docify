@@ -20,7 +20,7 @@ export function MobileNav() {
   const groups = useToolGroups();
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger
           render={

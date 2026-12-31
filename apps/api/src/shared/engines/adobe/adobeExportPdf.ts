@@ -14,11 +14,13 @@ import {
 import type { PdfExportEngine } from '../engine.types';
 import { safeDeleteAsset, withAdobeRetry } from './adobeErrors';
 
-const TARGET_FORMAT_MAP: Readonly<Record<'docx' | 'pptx' | 'xlsx', ExportPDFTargetFormat>> = {
-  docx: ExportPDFTargetFormat.DOCX,
-  pptx: ExportPDFTargetFormat.PPTX,
-  xlsx: ExportPDFTargetFormat.XLSX,
-};
+const TARGET_FORMAT_MAP: Readonly<Record<'docx' | 'pptx' | 'xlsx' | 'rtf', ExportPDFTargetFormat>> =
+  {
+    docx: ExportPDFTargetFormat.DOCX,
+    pptx: ExportPDFTargetFormat.PPTX,
+    xlsx: ExportPDFTargetFormat.XLSX,
+    rtf: ExportPDFTargetFormat.RTF,
+  };
 
 const OCR_LOCALE_MAP: Readonly<Record<string, ExportOCRLocale>> = {
   'en-US': ExportOCRLocale.EN_US,

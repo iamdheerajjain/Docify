@@ -11,12 +11,26 @@ export interface ConversionErrorProps {
 }
 
 export function ConversionError({ error, onRetry }: ConversionErrorProps) {
+  const showQuotaFallback = error.code === 'QUOTA_EXCEEDED';
+  const showRateHint = error.code === 'RATE_LIMITED' || error.code === 'SERVER_BUSY';
+
   return (
     <Alert className="border-foreground/40">
       <AlertCircle className="size-4" aria-hidden="true" />
-      <AlertTitle>Conversion failed</AlertTitle>
+      <AlertTitle>
+        {showQuotaFallback
+          ? 'Monthly cloud quota reached'
+          : showRateHint
+            ? 'Temporarily busy'
+            : 'Conversion failed'}
+      </AlertTitle>
       <AlertDescription className="space-y-3">
         <p>{error.message}</p>
+        {showQuotaFallback ? (
+          <p className="text-muted-foreground text-xs">
+            Tip: Switch to a local or browser-based tool to keep converting without Adobe quota.
+          </p>
+        ) : null}
         <Button
           type="button"
           variant="outline"

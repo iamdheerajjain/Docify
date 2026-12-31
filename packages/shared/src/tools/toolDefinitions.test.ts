@@ -8,11 +8,11 @@ import {
 } from './toolDefinitions';
 
 describe('toolDefinitions', () => {
-  it('defines all 13 tools with unique slugs', () => {
-    expect(TOOL_DEFINITIONS).toHaveLength(13);
+  it('defines all 43 tools with unique slugs', () => {
+    expect(TOOL_DEFINITIONS).toHaveLength(43);
     const slugs = TOOL_DEFINITIONS.map((tool) => tool.slug);
-    expect(new Set(slugs).size).toBe(13);
-    expect(Object.keys(TOOL_DEFINITION_BY_SLUG)).toHaveLength(13);
+    expect(new Set(slugs).size).toBe(43);
+    expect(Object.keys(TOOL_DEFINITION_BY_SLUG)).toHaveLength(43);
   });
 
   it('has valid file count bounds and non-empty metadata for every tool', () => {
@@ -27,10 +27,13 @@ describe('toolDefinitions', () => {
     }
   });
 
-  it('groups tools into to-pdf, from-pdf, and organize', () => {
-    expect(TOOL_DEFINITIONS.filter((tool) => tool.group === 'to-pdf')).toHaveLength(5);
-    expect(TOOL_DEFINITIONS.filter((tool) => tool.group === 'from-pdf')).toHaveLength(5);
-    expect(TOOL_DEFINITIONS.filter((tool) => tool.group === 'organize')).toHaveLength(3);
+  it('groups tools into to-pdf, from-pdf, organize, edit, security, and images', () => {
+    expect(TOOL_DEFINITIONS.filter((tool) => tool.group === 'to-pdf')).toHaveLength(7);
+    expect(TOOL_DEFINITIONS.filter((tool) => tool.group === 'from-pdf')).toHaveLength(9);
+    expect(TOOL_DEFINITIONS.filter((tool) => tool.group === 'organize')).toHaveLength(7);
+    expect(TOOL_DEFINITIONS.filter((tool) => tool.group === 'edit')).toHaveLength(11);
+    expect(TOOL_DEFINITIONS.filter((tool) => tool.group === 'security')).toHaveLength(4);
+    expect(TOOL_DEFINITIONS.filter((tool) => tool.group === 'images')).toHaveLength(5);
   });
 
   it('matches Adobe and server assignments from the spec', () => {
@@ -39,11 +42,15 @@ describe('toolDefinitions', () => {
     );
     expect(adobeSlugs.sort()).toEqual(
       [
-        'compress-pdf',
+        'autotag-pdf',
         'excel-to-pdf',
         'html-to-pdf',
+        'markdown-to-pdf',
+        'more-to-pdf',
+        'ocr-pdf',
         'pdf-to-excel',
         'pdf-to-powerpoint',
+        'pdf-to-rtf',
         'pdf-to-word',
         'powerpoint-to-pdf',
         'word-to-pdf',

@@ -42,6 +42,7 @@ export interface PdfToJpgRepository {
   convert(
     inputPath: string,
     dpi: PdfToJpgOptions['dpi'],
+    format: PdfToJpgOptions['format'],
     outputPaths: FromPdfOutputProvider,
     signal: AbortSignal,
   ): Promise<{ readonly filePath: string; readonly count: number }>;

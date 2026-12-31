@@ -26,7 +26,7 @@ describe('PdfToJpgPage', () => {
     await user.upload(screen.getByLabelText('Choose file'), [file]);
 
     await user.click(screen.getByRole('button', { name: '200 DPI (high)' }));
-    await user.click(screen.getByRole('button', { name: 'Convert to JPG' }));
+    await user.click(screen.getByRole('button', { name: 'Convert to Images' }));
 
     await waitFor(() => {
       expect(screen.getByRole('heading', { name: 'Ready to download' })).toBeInTheDocument();
@@ -34,6 +34,9 @@ describe('PdfToJpgPage', () => {
 
     const callArgs = uploadSpy.mock.calls[0]?.[0];
     expect(callArgs?.path).toBe('/from-pdf/pdf-to-jpg');
-    expect(JSON.parse(String(callArgs?.formData.get('options')))).toEqual({ dpi: 200 });
+    expect(JSON.parse(String(callArgs?.formData.get('options')))).toEqual({
+      dpi: 200,
+      format: 'jpg',
+    });
   });
 });

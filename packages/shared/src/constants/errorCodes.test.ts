@@ -4,7 +4,7 @@ import { ERROR_CODES, ERROR_DEFINITIONS } from './errorCodes';
 
 describe('errorCodes', () => {
   it('keeps ERROR_CODES in sync with ERROR_DEFINITIONS', () => {
-    expect(ERROR_CODES).toHaveLength(15);
+    expect(ERROR_CODES).toHaveLength(17);
     expect([...ERROR_CODES].sort()).toEqual(Object.keys(ERROR_DEFINITIONS).sort());
   });
 

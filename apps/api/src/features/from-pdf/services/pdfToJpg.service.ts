@@ -1,4 +1,4 @@
-import { MAX_PDF_TO_JPG_PAGES } from '@repo/shared';
+import { MAX_PDF_TO_JPG_PAGES, type PdfImageFormat } from '@repo/shared';
 
 import { AppError } from '@/shared/errors/AppError';
 import type { FromPdfOutput, PdfToJpgInput, PdfToJpgRepository } from '../types/fromPdf.types';
@@ -6,6 +6,13 @@ import type { FromPdfOutput, PdfToJpgInput, PdfToJpgRepository } from '../types/
 export interface PdfToJpgService {
   convertPdf(input: PdfToJpgInput): Promise<FromPdfOutput>;
 }
+
+const FORMAT_MIME_TYPES: Readonly<Record<PdfImageFormat, string>> = {
+  jpg: 'image/jpeg',
+  png: 'image/png',
+  tiff: 'image/tiff',
+  webp: 'image/webp',
+};
 
 export function createPdfToJpgService(repository: PdfToJpgRepository): PdfToJpgService {
   return {
@@ -20,12 +27,13 @@ export function createPdfToJpgService(repository: PdfToJpgRepository): PdfToJpgS
         throw new AppError('TOO_MANY_PAGES');
       }
 
-      const result = await repository.convert(inputPath, options.dpi, outputPaths, signal);
+      const format = options.format ?? 'jpg';
+      const result = await repository.convert(inputPath, options.dpi, format, outputPaths, signal);
       if (result.count === 1) {
         return {
           filePath: result.filePath,
-          fileName: 'page-1.jpg',
-          contentType: 'image/jpeg',
+          fileName: `page-1.${format}`,
+          contentType: FORMAT_MIME_TYPES[format],
         };
       }
 
