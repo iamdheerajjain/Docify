@@ -10,6 +10,10 @@ export interface ToolIconProps {
 export function ToolIcon({ slug, className }: ToolIconProps) {
   const Icon = TOOL_ICONS[slug];
   return (
-    <Icon className={className ?? 'text-muted-foreground size-5 shrink-0'} aria-hidden="true" />
+    <Icon
+      strokeWidth={1.5}
+      className={className ?? 'text-muted-foreground size-5 shrink-0'}
+      aria-hidden="true"
+    />
   );
 }

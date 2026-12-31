@@ -10,7 +10,7 @@ export interface RouteErrorFallbackProps {
 export function RouteErrorFallback({ resetErrorBoundary }: RouteErrorFallbackProps) {
   return (
     <div className="prose-container py-[clamp(3rem,10dvh,6rem)]">
-      <h1 className="text-3xl font-semibold tracking-tight">Something went wrong</h1>
+      <h1 className="text-3xl font-medium tracking-tight">Something went wrong</h1>
       <p className="text-muted-foreground mt-3 text-base leading-relaxed">
         The page ran into an unexpected error. Try reloading or return to the tool list.
       </p>

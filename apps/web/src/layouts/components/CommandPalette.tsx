@@ -1,4 +1,4 @@
-import { TOOL_DEFINITIONS, type ToolDefinition } from '@repo/shared';
+import { type ToolDefinition } from '@repo/shared';
 import { Search } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
@@ -125,7 +125,7 @@ export function CommandPalette() {
               <Input
                 ref={inputRef}
                 type="text"
-                placeholder={`Search ${TOOL_DEFINITIONS.length} tools (e.g. merge, compress, heic, qr)…`}
+                placeholder="Search tools"
                 value={query}
                 onChange={(event) => {
                   setQuery(event.target.value);
@@ -154,7 +154,7 @@ export function CommandPalette() {
                 <div className="space-y-2 py-0.5">
                   {groupedResults.map((section) => (
                     <div key={section.group}>
-                      <div className="text-muted-foreground px-3 py-1 text-[11px] font-medium tracking-wider uppercase">
+                      <div className="text-muted-foreground px-3 py-1.5 text-xs font-medium">
                         {section.label}
                       </div>
                       <div className="space-y-0.5">
@@ -167,7 +167,7 @@ export function CommandPalette() {
                             type="button"
                             onClick={() => handleSelect(tool)}
                             onMouseEnter={() => setActiveIndex(flatIndex)}
-                            className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition ${
+                            className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors duration-150 ${
                               flatIndex === activeIndex
                                 ? 'bg-muted text-foreground'
                                 : 'text-foreground/90 hover:bg-muted/60'
@@ -191,18 +191,18 @@ export function CommandPalette() {
               )}
             </div>
 
-            <div className="border-border bg-muted/30 text-muted-foreground flex items-center justify-between border-t px-3 py-1.5 text-[11px]">
+            <div className="border-border bg-muted/30 text-muted-foreground flex items-center justify-between border-t px-3 py-2 text-xs">
               <span>
-                <kbd className="bg-background border-border rounded border px-1 py-0.5 font-mono text-[10px]">
+                <kbd className="bg-background border-border rounded border px-1.5 py-0.5 font-mono text-[0.6875rem]">
                   ↑↓
                 </kbd>{' '}
                 Navigate{' '}
-                <kbd className="bg-background border-border ml-1.5 rounded border px-1 py-0.5 font-mono text-[10px]">
+                <kbd className="bg-background border-border ml-2 rounded border px-1.5 py-0.5 font-mono text-[0.6875rem]">
                   ↵
                 </kbd>{' '}
                 Open
               </span>
-              <span>
+              <span className="tabular-nums">
                 {flatFiltered.length} {flatFiltered.length === 1 ? 'tool' : 'tools'}
               </span>
             </div>
@@ -224,7 +224,7 @@ export function CommandPalette() {
       >
         <Search className="size-3.5" aria-hidden="true" />
         <span className="text-xs">Search</span>
-        <kbd className="bg-muted rounded px-1.5 py-0.5 font-mono text-[10px]">Ctrl K</kbd>
+        <kbd className="bg-muted rounded px-1.5 py-0.5 font-mono text-[0.6875rem]">Ctrl K</kbd>
       </Button>
 
       <Button

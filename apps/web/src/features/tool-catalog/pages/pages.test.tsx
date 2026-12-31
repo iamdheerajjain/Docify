@@ -15,7 +15,7 @@ describe('tool-catalog pages', () => {
     renderInRouter(<HomePage />);
 
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
-      'Convert and edit documents.',
+      'Convert and edit documents',
     );
     expect(screen.getByRole('heading', { name: 'Convert to PDF' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Convert from PDF' })).toBeInTheDocument();

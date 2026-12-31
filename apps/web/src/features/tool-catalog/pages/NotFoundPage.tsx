@@ -10,7 +10,7 @@ export default function NotFoundPage() {
       <title>{`Page not found - ${SITE_NAME}`}</title>
       <meta name="description" content="The page you requested could not be found." />
 
-      <h1 className="text-3xl font-semibold tracking-tight">Page not found</h1>
+      <h1 className="text-3xl font-medium tracking-tight">Page not found</h1>
       <p className="text-muted-foreground mt-3 text-base leading-relaxed">
         The link may be outdated or the tool may not exist.
       </p>

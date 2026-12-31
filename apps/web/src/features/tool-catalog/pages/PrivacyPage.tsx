@@ -12,7 +12,7 @@ export default function PrivacyPage() {
       <title>{`Privacy - ${SITE_NAME}`}</title>
       <meta name="description" content="How uploaded files are handled and deleted." />
 
-      <h1 className="text-3xl font-semibold tracking-tight">Privacy</h1>
+      <h1 className="text-3xl font-medium tracking-tight">Privacy</h1>
       <p className="text-muted-foreground mt-3 max-w-3xl text-base leading-relaxed">
         There are no accounts, no login, no database, and no conversion history. Files are used only
         to complete the conversion you request and are deleted when the response is sent.
@@ -22,7 +22,7 @@ export default function PrivacyPage() {
 
       <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-10">
         <section aria-labelledby="server-tools" className="max-w-prose space-y-3">
-          <h2 id="server-tools" className="text-xl font-semibold">
+          <h2 id="server-tools" className="text-xl font-medium">
             Processed on our server
           </h2>
           <p className="text-base leading-relaxed">
@@ -37,7 +37,7 @@ export default function PrivacyPage() {
         </section>
 
         <section aria-labelledby="adobe-tools" className="max-w-prose space-y-3">
-          <h2 id="adobe-tools" className="text-xl font-semibold">
+          <h2 id="adobe-tools" className="text-xl font-medium">
             Processed by Adobe PDF Services
           </h2>
           <p className="text-base leading-relaxed">

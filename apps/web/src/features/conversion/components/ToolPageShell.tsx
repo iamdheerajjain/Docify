@@ -28,7 +28,7 @@ export function ToolPageShell({ tool, statusMessage = '', children }: ToolPageSh
       <meta name="description" content={tool.description} />
 
       <div className="mx-auto mb-[clamp(1.5rem,3.5dvh,2.5rem)] max-w-2xl space-y-2 text-center sm:space-y-3">
-        <h1 className="text-3xl leading-[1.15] font-semibold tracking-tight">{tool.title}</h1>
+        <h1 className="text-3xl leading-[1.15] font-medium tracking-tight">{tool.title}</h1>
         <p className="text-muted-foreground text-base leading-relaxed">{tool.description}</p>
       </div>
 

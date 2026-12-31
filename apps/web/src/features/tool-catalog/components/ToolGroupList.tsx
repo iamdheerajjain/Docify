@@ -11,7 +11,7 @@ export function ToolGroupList({ groups }: ToolGroupListProps) {
     <div className="space-y-[clamp(2rem,4dvh,3rem)]">
       {groups.map((section) => (
         <section key={section.group} aria-labelledby={`group-${section.group}`}>
-          <h2 id={`group-${section.group}`} className="text-xl font-semibold">
+          <h2 id={`group-${section.group}`} className="text-lg font-medium tracking-tight">
             {section.label}
           </h2>
           <Separator className="mt-3 mb-4" />

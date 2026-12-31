@@ -20,7 +20,7 @@ export default function HomePage() {
       <title>{`${SITE_NAME} - ${SITE_TAGLINE}`}</title>
 
       <div className="mb-[clamp(1.75rem,4dvh,2.5rem)] max-w-2xl">
-        <h1 className="text-4xl leading-[1.12] font-semibold tracking-tight">{SITE_TAGLINE}</h1>
+        <h1 className="text-4xl leading-[1.1] font-medium tracking-tight">{SITE_TAGLINE}</h1>
       </div>
 
       {recentJobs.length > 0 ? (
