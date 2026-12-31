@@ -29,6 +29,7 @@ export function ConversionProgress({ status, percent = 0, onCancel }: Conversion
       <Button
         type="button"
         variant="outline"
+        size="lg"
         onClick={onCancel}
         className="w-full pointer-coarse:min-h-11"
       >

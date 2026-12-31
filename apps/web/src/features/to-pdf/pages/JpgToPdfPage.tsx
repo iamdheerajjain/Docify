@@ -90,7 +90,12 @@ export default function JpgToPdfPage() {
             onOrientationChange={imageOptions.setOrientation}
             onMarginChange={imageOptions.setMargin}
           />
-          <Button type="button" onClick={handleSubmit} className="w-full pointer-coarse:min-h-11">
+          <Button
+            type="button"
+            size="lg"
+            onClick={handleSubmit}
+            className="w-full pointer-coarse:min-h-11"
+          >
             {JPG_TO_PDF_TOOL.actionLabel}
           </Button>
         </div>

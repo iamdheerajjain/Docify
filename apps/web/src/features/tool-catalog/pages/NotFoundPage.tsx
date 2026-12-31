@@ -6,13 +6,11 @@ import { ROUTES } from '@/constants/routes';
 
 export default function NotFoundPage() {
   return (
-    <div className="xs:px-4 mx-auto w-full max-w-xl px-3 py-16 md:px-6 lg:max-w-2xl">
+    <div className="prose-container py-[clamp(3rem,10dvh,6rem)]">
       <title>{`Page not found - ${SITE_NAME}`}</title>
       <meta name="description" content="The page you requested could not be found." />
 
-      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl lg:text-4xl">
-        Page not found
-      </h1>
+      <h1 className="text-3xl font-semibold tracking-tight">Page not found</h1>
       <p className="text-muted-foreground mt-3 text-base leading-relaxed">
         The link may be outdated or the tool may not exist.
       </p>

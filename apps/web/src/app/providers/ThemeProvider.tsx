@@ -27,6 +27,23 @@ function resolveTheme(preference: ThemePreference): ResolvedTheme {
   return preference === 'system' ? getSystemTheme() : preference;
 }
 
+function applyThemeClass(resolved: ResolvedTheme): void {
+  const root = document.documentElement;
+  const style = document.createElement('style');
+  style.appendChild(
+    document.createTextNode(
+      '*,*::before,*::after{-webkit-transition:none!important;-moz-transition:none!important;-o-transition:none!important;-ms-transition:none!important;transition:none!important}',
+    ),
+  );
+  document.head.appendChild(style);
+  root.classList.toggle('dark', resolved === 'dark');
+  // Force a reflow so the new theme paints before re-enabling transitions.
+  void window.getComputedStyle(document.body).opacity;
+  window.requestAnimationFrame(() => {
+    style.remove();
+  });
+}
+
 export interface ThemeProviderProps {
   readonly children: ReactNode;
 }
@@ -38,26 +55,29 @@ export function ThemeProvider({ children }: ThemeProviderProps) {
   );
 
   useEffect(() => {
-    const apply = (nextPreference: ThemePreference): void => {
-      const nextResolved = resolveTheme(nextPreference);
-      setResolvedTheme(nextResolved);
-      document.documentElement.classList.toggle('dark', nextResolved === 'dark');
-    };
+    document.documentElement.classList.toggle('dark', resolvedTheme === 'dark');
+  }, [resolvedTheme]);
 
-    apply(preference);
-
+  useEffect(() => {
     if (preference !== 'system' || typeof window.matchMedia !== 'function') {
       return undefined;
     }
 
     const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = (): void => apply('system');
+    const onChange = (): void => {
+      const nextResolved = getSystemTheme();
+      setResolvedTheme(nextResolved);
+      applyThemeClass(nextResolved);
+    };
     media.addEventListener('change', onChange);
     return () => media.removeEventListener('change', onChange);
   }, [preference]);
 
   const setPreference = useCallback((next: ThemePreference): void => {
+    const nextResolved = resolveTheme(next);
     setPreferenceState(next);
+    setResolvedTheme(nextResolved);
+    applyThemeClass(nextResolved);
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {

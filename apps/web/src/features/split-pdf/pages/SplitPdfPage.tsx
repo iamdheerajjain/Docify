@@ -88,7 +88,12 @@ export default function SplitPdfPage() {
             onModeChange={splitOptions.setMode}
             onRangesChange={splitOptions.setRanges}
           />
-          <Button type="button" onClick={handleSubmit} className="w-full pointer-coarse:min-h-11">
+          <Button
+            type="button"
+            size="lg"
+            onClick={handleSubmit}
+            className="w-full pointer-coarse:min-h-11"
+          >
             {SPLIT_TOOL.actionLabel}
           </Button>
         </div>

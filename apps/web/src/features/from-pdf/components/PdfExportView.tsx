@@ -91,7 +91,12 @@ export function PdfExportView({ tool, apiPath, outputExtension }: PdfExportViewP
             value={exportOptions.ocrLocale}
             onChange={exportOptions.setOcrLocale}
           />
-          <Button type="button" onClick={handleSubmit} className="w-full pointer-coarse:min-h-11">
+          <Button
+            type="button"
+            size="lg"
+            onClick={handleSubmit}
+            className="w-full pointer-coarse:min-h-11"
+          >
             {tool.actionLabel}
           </Button>
         </div>

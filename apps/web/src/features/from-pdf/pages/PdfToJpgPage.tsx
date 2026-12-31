@@ -78,7 +78,12 @@ export default function PdfToJpgPage() {
         <div className="space-y-4">
           <SelectedFileList items={selection.items} onRemove={selection.removeFile} />
           <PdfToJpgOptionsForm dpi={jpgOptions.dpi} onDpiChange={jpgOptions.setDpi} />
-          <Button type="button" onClick={handleSubmit} className="w-full pointer-coarse:min-h-11">
+          <Button
+            type="button"
+            size="lg"
+            onClick={handleSubmit}
+            className="w-full pointer-coarse:min-h-11"
+          >
             {PDF_TO_JPG_TOOL.actionLabel}
           </Button>
         </div>

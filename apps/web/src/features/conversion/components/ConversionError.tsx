@@ -20,7 +20,7 @@ export function ConversionError({ error, onRetry }: ConversionErrorProps) {
         <Button
           type="button"
           variant="outline"
-          size="sm"
+          size="lg"
           onClick={onRetry}
           className="pointer-coarse:min-h-11"
         >

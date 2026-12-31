@@ -12,12 +12,14 @@ export function ToolRow({ tool }: ToolRowProps) {
   return (
     <Link
       to={getToolRoute(tool.slug)}
-      className="hover:bg-muted focus-visible:ring-ring flex items-start gap-3 rounded-lg px-2 py-3 transition-colors outline-none focus-visible:ring-2 pointer-coarse:min-h-11"
+      className="border-border bg-card hover:border-primary/40 hover:bg-muted/50 focus-visible:ring-ring flex h-full items-start gap-3 rounded-xl border p-4 transition-all outline-none hover:shadow-sm focus-visible:ring-2 sm:flex-col sm:gap-3 sm:p-5 pointer-coarse:min-h-11"
     >
-      <ToolIcon slug={tool.slug} className="text-muted-foreground mt-0.5 size-5 shrink-0" />
+      <div className="bg-muted text-foreground shrink-0 rounded-lg p-2.5">
+        <ToolIcon slug={tool.slug} className="size-5" />
+      </div>
       <div className="min-w-0 flex-1">
         <div className="text-foreground text-base leading-snug font-medium">{tool.title}</div>
-        <p className="text-muted-foreground mt-0.5 text-sm leading-relaxed">{tool.description}</p>
+        <p className="text-muted-foreground mt-1 text-sm leading-relaxed">{tool.description}</p>
       </div>
     </Link>
   );

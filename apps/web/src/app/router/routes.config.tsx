@@ -2,15 +2,16 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 export function RouteSkeleton() {
   return (
-    <div className="xs:px-4 mx-auto w-full max-w-3xl space-y-6 px-3 py-8 md:px-6 xl:max-w-4xl">
-      <div className="space-y-2">
-        <Skeleton className="h-8 w-64" />
-        <Skeleton className="h-5 w-80 max-w-full" />
-      </div>
+    <div className="app-container page-y space-y-8">
       <div className="space-y-3">
-        <Skeleton className="h-12 w-full" />
-        <Skeleton className="h-12 w-full" />
-        <Skeleton className="h-12 w-full" />
+        <Skeleton className="h-9 w-72 max-w-full" />
+        <Skeleton className="h-5 w-96 max-w-full" />
+      </div>
+      <div className="tool-grid">
+        <Skeleton className="h-28 w-full rounded-xl" />
+        <Skeleton className="h-28 w-full rounded-xl" />
+        <Skeleton className="h-28 w-full rounded-xl" />
+        <Skeleton className="h-28 w-full rounded-xl" />
       </div>
     </div>
   );

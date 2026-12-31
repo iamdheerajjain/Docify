@@ -88,7 +88,12 @@ export default function CompressPdfPage() {
             level={compressionOptions.level}
             onChange={compressionOptions.setLevel}
           />
-          <Button type="button" onClick={handleSubmit} className="w-full pointer-coarse:min-h-11">
+          <Button
+            type="button"
+            size="lg"
+            onClick={handleSubmit}
+            className="w-full pointer-coarse:min-h-11"
+          >
             {COMPRESS_TOOL.actionLabel}
           </Button>
         </div>

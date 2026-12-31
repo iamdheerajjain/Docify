@@ -82,7 +82,12 @@ export function OfficeToPdfView({ tool, apiPath }: OfficeToPdfViewProps) {
       {job.state.status === 'selected' ? (
         <div className="space-y-4">
           <SelectedFileList items={selection.items} onRemove={selection.removeFile} />
-          <Button type="button" onClick={handleSubmit} className="w-full pointer-coarse:min-h-11">
+          <Button
+            type="button"
+            size="lg"
+            onClick={handleSubmit}
+            className="w-full pointer-coarse:min-h-11"
+          >
             {tool.actionLabel}
           </Button>
         </div>

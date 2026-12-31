@@ -20,14 +20,12 @@ export function ToolPageShell({ tool, statusMessage = '', children }: ToolPageSh
       : CONVERSION_MESSAGES.processedByServer;
 
   return (
-    <div className="xs:px-4 mx-auto w-full max-w-xl px-3 py-8 md:px-6 lg:max-w-2xl">
+    <div className="tool-container page-y">
       <title>{`${tool.title} - ${SITE_NAME}`}</title>
       <meta name="description" content={tool.description} />
 
-      <div className="mb-8 space-y-2 text-center">
-        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl lg:text-4xl">
-          {tool.title}
-        </h1>
+      <div className="mx-auto mb-[clamp(1.5rem,3.5dvh,2.5rem)] max-w-2xl space-y-2 text-center sm:space-y-3">
+        <h1 className="text-3xl leading-[1.15] font-semibold tracking-tight">{tool.title}</h1>
         <p className="text-muted-foreground text-base leading-relaxed">{tool.description}</p>
       </div>
 
@@ -35,12 +33,14 @@ export function ToolPageShell({ tool, statusMessage = '', children }: ToolPageSh
         {statusMessage}
       </div>
 
-      <div className="space-y-5">
+      <div className="sm:bg-card sm:border-border space-y-5 sm:rounded-xl sm:border sm:p-[clamp(1.25rem,2.5vw,2rem)]">
         {isWaking ? <ServerWakingNotice /> : null}
         {children}
       </div>
 
-      <p className="text-muted-foreground mt-8 text-center text-sm">{processingNotice}</p>
+      <p className="text-muted-foreground mt-[clamp(1.5rem,3dvh,2rem)] text-center text-sm">
+        {processingNotice}
+      </p>
     </div>
   );
 }

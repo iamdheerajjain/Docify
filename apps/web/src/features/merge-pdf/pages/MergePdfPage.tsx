@@ -86,6 +86,7 @@ export default function MergePdfPage() {
           ) : null}
           <Button
             type="button"
+            size="lg"
             disabled={!canMerge}
             onClick={handleSubmit}
             className="w-full pointer-coarse:min-h-11"

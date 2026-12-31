@@ -28,9 +28,7 @@ export function FileDropzone({
   const chooseLabel = allowMultiple
     ? CONVERSION_MESSAGES.chooseFiles
     : CONVERSION_MESSAGES.chooseFile;
-  const dropHint = allowMultiple
-    ? CONVERSION_MESSAGES.dropHintMultiple
-    : CONVERSION_MESSAGES.dropHint;
+  const dropHint = allowMultiple ? 'Drop your files here' : 'Drop your file here';
 
   const openPicker = (): void => {
     if (!disabled) {
@@ -68,7 +66,9 @@ export function FileDropzone({
       onDrop={handleDrop}
       className={cn(
         'border-border flex flex-col items-center justify-center rounded-lg border border-dashed text-center transition-colors',
-        compact ? 'gap-2 px-4 py-5' : 'gap-3 px-4 py-10 sm:py-12',
+        compact
+          ? 'gap-2 px-4 py-5'
+          : 'gap-5 px-5 py-[clamp(2rem,7dvh,3.5rem)] md:flex-row md:justify-between md:px-[clamp(1.75rem,3vw,3rem)] md:py-[clamp(2.5rem,7dvh,4rem)] md:text-left',
         isDragging ? 'border-primary bg-muted' : 'bg-background',
         disabled && 'opacity-60',
       )}
@@ -90,18 +90,45 @@ export function FileDropzone({
           event.target.value = '';
         }}
       />
-      <Upload className="text-muted-foreground size-5" aria-hidden="true" />
-      <Button
-        type="button"
-        variant={compact ? 'outline' : 'default'}
-        disabled={disabled}
-        onClick={openPicker}
-        className="pointer-coarse:min-h-11"
-      >
-        {chooseLabel}
-      </Button>
-      <p className="text-muted-foreground hidden text-sm md:block">{dropHint}</p>
-      <p className="text-muted-foreground text-sm">{formatAcceptedTypesLabel(tool)}</p>
+      {compact ? (
+        <>
+          <div className="bg-muted rounded-full p-2.5">
+            <Upload className="text-muted-foreground size-5" aria-hidden="true" />
+          </div>
+          <Button
+            type="button"
+            variant="outline"
+            disabled={disabled}
+            onClick={openPicker}
+            className="pointer-coarse:min-h-11"
+          >
+            {chooseLabel}
+          </Button>
+          <p className="text-muted-foreground text-sm">{formatAcceptedTypesLabel(tool)}</p>
+        </>
+      ) : (
+        <>
+          <div className="flex flex-col items-center gap-3 md:flex-row md:items-center md:gap-4">
+            <div className="bg-muted shrink-0 rounded-xl p-3.5 md:p-4">
+              <Upload className="text-muted-foreground size-6 md:size-7" aria-hidden="true" />
+            </div>
+            <div className="space-y-1">
+              <p className="text-foreground hidden text-lg font-medium md:block">{dropHint}</p>
+              <p className="text-muted-foreground text-sm">{formatAcceptedTypesLabel(tool)}</p>
+            </div>
+          </div>
+          <Button
+            type="button"
+            size="lg"
+            variant="default"
+            disabled={disabled}
+            onClick={openPicker}
+            className="shrink-0 px-6 pointer-coarse:min-h-11"
+          >
+            {chooseLabel}
+          </Button>
+        </>
+      )}
     </div>
   );
 }
