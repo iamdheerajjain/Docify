@@ -1,23 +1,74 @@
 import { TOOL_DEFINITIONS } from '@repo/shared';
+import { useRef } from 'react';
 
 import { SITE_NAME } from '@/config/site';
+import {
+  canRunScrollTrigger,
+  gsap,
+  MOTION_DURATION,
+  MOTION_EASE,
+  prefersReducedMotion,
+  useGSAP,
+} from '@/lib/motion';
 
 export default function PrivacyPage() {
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const browserTools = TOOL_DEFINITIONS.filter((tool) => tool.processedBy === 'browser');
   const adobeTools = TOOL_DEFINITIONS.filter((tool) => tool.processedBy === 'adobe');
   const serverTools = TOOL_DEFINITIONS.filter((tool) => tool.processedBy === 'server');
 
+  useGSAP(
+    () => {
+      const reduced = prefersReducedMotion();
+      const tl = gsap.timeline({
+        defaults: { ease: MOTION_EASE.enter, duration: reduced ? MOTION_DURATION.reduced : 0.45 },
+      });
+
+      tl.from('[data-gsap-privacy-heading]', {
+        opacity: 0,
+        y: reduced ? 0 : 14,
+        clearProps: 'transform,opacity',
+      });
+
+      const sections = gsap.utils.toArray<HTMLElement>('[data-gsap-privacy-section]');
+      const firstSection = sections[0];
+      if (canRunScrollTrigger() && firstSection) {
+        gsap.from(sections, {
+          opacity: 0,
+          y: reduced ? 0 : 18,
+          duration: reduced ? MOTION_DURATION.reduced : 0.5,
+          stagger: reduced ? 0 : 0.09,
+          ease: MOTION_EASE.enter,
+          clearProps: 'transform,opacity',
+          scrollTrigger: {
+            trigger: firstSection,
+            start: 'top 92%',
+            once: true,
+          },
+        });
+      }
+    },
+    { scope: rootRef },
+  );
+
   return (
-    <div className="app-container page-y">
+    <div ref={rootRef} className="app-container page-y">
       <title>{`Privacy - ${SITE_NAME}`}</title>
       <meta name="description" content="How uploaded files are handled and deleted." />
 
-      <h1 className="mb-[clamp(1.5rem,3dvh,2.25rem)] text-3xl leading-[1.15] font-medium tracking-tight">
+      <h1
+        data-gsap-privacy-heading=""
+        className="mb-[clamp(1.5rem,3dvh,2.25rem)] text-3xl leading-[1.15] font-medium tracking-tight"
+      >
         Privacy
       </h1>
 
       <div className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-10">
-        <section aria-labelledby="server-tools" className="max-w-prose space-y-3">
+        <section
+          data-gsap-privacy-section=""
+          aria-labelledby="server-tools"
+          className="max-w-prose space-y-3"
+        >
           <h2 id="server-tools" className="text-xl font-medium">
             Processed on our server
           </h2>
@@ -34,7 +85,11 @@ export default function PrivacyPage() {
           </ul>
         </section>
 
-        <section aria-labelledby="adobe-tools" className="max-w-prose space-y-3">
+        <section
+          data-gsap-privacy-section=""
+          aria-labelledby="adobe-tools"
+          className="max-w-prose space-y-3"
+        >
           <h2 id="adobe-tools" className="text-xl font-medium">
             Processed by Adobe PDF Services
           </h2>
@@ -51,7 +106,11 @@ export default function PrivacyPage() {
         </section>
 
         {browserTools.length > 0 ? (
-          <section aria-labelledby="browser-tools" className="max-w-prose space-y-3 md:col-span-2">
+          <section
+            data-gsap-privacy-section=""
+            aria-labelledby="browser-tools"
+            className="max-w-prose space-y-3 md:col-span-2"
+          >
             <h2 id="browser-tools" className="text-xl font-medium">
               Processed in your browser
             </h2>

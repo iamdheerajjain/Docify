@@ -38,7 +38,7 @@ export function MobileNav() {
         <SheetContent side="right" className="w-full max-w-xs overflow-y-auto">
           <SheetHeader>
             <SheetTitle>Tools</SheetTitle>
-            <SheetDescription>Choose a tool to convert or organize a document.</SheetDescription>
+            <SheetDescription>Choose a tool to convert or organize a document</SheetDescription>
           </SheetHeader>
           <nav aria-label="Mobile tools" className="space-y-6 px-4 pb-6">
             {groups.map((section) => (
@@ -49,8 +49,9 @@ export function MobileNav() {
                     <li key={tool.slug}>
                       <Link
                         to={getToolRoute(tool.slug)}
+                        viewTransition
                         onClick={() => setOpen(false)}
-                        className="hover:bg-muted focus-visible:ring-ring flex min-h-10 items-center gap-2.5 rounded-lg px-2 py-2 text-sm outline-none focus-visible:ring-2 pointer-coarse:min-h-11"
+                        className="micro-press hover:bg-muted focus-visible:ring-ring flex min-h-10 items-center gap-2.5 rounded-lg px-2 py-2 text-sm outline-none focus-visible:ring-2 pointer-coarse:min-h-11"
                       >
                         <ToolIcon
                           slug={tool.slug}
@@ -66,6 +67,7 @@ export function MobileNav() {
             <Separator />
             <Link
               to={ROUTES.privacy}
+              viewTransition
               onClick={() => setOpen(false)}
               className="hover:bg-muted focus-visible:ring-ring flex min-h-10 items-center rounded-lg px-2 py-2 text-sm outline-none focus-visible:ring-2 pointer-coarse:min-h-11"
             >

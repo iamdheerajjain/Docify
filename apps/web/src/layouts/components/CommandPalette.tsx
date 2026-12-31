@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { getToolRoute } from '@/constants/routes';
 import { GROUP_ICON_TILE_STYLES, ToolIcon, useToolGroups } from '@/features/tool-catalog';
+import { gsap, MOTION_DURATION, MOTION_EASE, prefersReducedMotion, useGSAP } from '@/lib/motion';
 
 function matchesQuery(tool: ToolDefinition, groupLabel: string, rawQuery: string): boolean {
   const q = rawQuery.trim().toLowerCase();
@@ -26,6 +27,8 @@ export function CommandPalette() {
   const mobileTriggerRef = useRef<HTMLButtonElement | null>(null);
   const lastTriggerRef = useRef<HTMLButtonElement | null>(null);
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const dialogOverlayRef = useRef<HTMLDivElement | null>(null);
+  const dialogPanelRef = useRef<HTMLDivElement | null>(null);
   const navigate = useNavigate();
   const allGroups = useToolGroups();
 
@@ -106,9 +109,31 @@ export function CommandPalette() {
     }
   }, [activeIndex, open]);
 
+  useGSAP(
+    () => {
+      if (!open || !dialogOverlayRef.current || !dialogPanelRef.current) return;
+      const reduced = prefersReducedMotion();
+      gsap.from(dialogOverlayRef.current, {
+        opacity: 0,
+        duration: reduced ? MOTION_DURATION.reduced : 0.18,
+        ease: 'power2.out',
+        clearProps: 'opacity',
+      });
+      gsap.from(dialogPanelRef.current, {
+        opacity: 0,
+        y: reduced ? 0 : 12,
+        scale: reduced ? 1 : 0.97,
+        duration: reduced ? MOTION_DURATION.reduced : 0.24,
+        ease: MOTION_EASE.enter,
+        clearProps: 'transform,opacity',
+      });
+    },
+    { dependencies: [open] },
+  );
+
   const handleSelect = (tool: ToolDefinition) => {
     handleClose(false);
-    void navigate(getToolRoute(tool.slug));
+    void navigate(getToolRoute(tool.slug), { viewTransition: true });
   };
 
   const handleInputKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
@@ -127,6 +152,7 @@ export function CommandPalette() {
   const dialog = open
     ? createPortal(
         <div
+          ref={dialogOverlayRef}
           role="dialog"
           aria-modal="true"
           aria-label="Command palette"
@@ -138,7 +164,10 @@ export function CommandPalette() {
             onClick={() => handleClose()}
             className="fixed inset-0 cursor-default"
           />
-          <div className="border-border bg-background relative z-10 flex max-h-[min(36rem,82dvh)] w-[min(94vw,38rem)] flex-col overflow-hidden rounded-xl border shadow-2xl">
+          <div
+            ref={dialogPanelRef}
+            className="border-border bg-background relative z-10 flex max-h-[min(36rem,82dvh)] w-[min(94vw,38rem)] flex-col overflow-hidden rounded-xl border shadow-2xl"
+          >
             <div className="border-border flex items-center gap-2 border-b px-3 py-2.5">
               <Search className="text-muted-foreground size-4 shrink-0" aria-hidden="true" />
               <Input
@@ -165,10 +194,10 @@ export function CommandPalette() {
               </Button>
             </div>
 
-            <div className="min-h-0 flex-1 overflow-y-auto p-1.5">
+            <div data-lenis-prevent="" className="min-h-0 flex-1 overflow-y-auto p-1.5">
               {flatFiltered.length === 0 ? (
                 <p className="text-muted-foreground px-3 py-8 text-center text-sm">
-                  No matching tools found for &ldquo;{query}&rdquo;.
+                  No tools match &ldquo;{query}&rdquo;
                 </p>
               ) : (
                 <div className="space-y-2 py-0.5">
@@ -187,7 +216,7 @@ export function CommandPalette() {
                             type="button"
                             onClick={() => handleSelect(tool)}
                             onMouseEnter={() => setActiveIndex(flatIndex)}
-                            className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors duration-150 ${
+                            className={`group/tool micro-press flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm ${
                               flatIndex === activeIndex
                                 ? 'bg-muted text-foreground'
                                 : 'text-foreground/90 hover:bg-muted/60'

@@ -1,7 +1,10 @@
 import { WifiOff } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+
+import { gsap, MOTION_DURATION, MOTION_EASE, prefersReducedMotion, useGSAP } from '@/lib/motion';
 
 export function OfflineBanner() {
+  const bannerRef = useRef<HTMLDivElement | null>(null);
   const [online, setOnline] = useState(() =>
     typeof navigator === 'undefined' ? true : navigator.onLine,
   );
@@ -17,12 +20,28 @@ export function OfflineBanner() {
     };
   }, []);
 
+  useGSAP(
+    () => {
+      if (online || !bannerRef.current) return;
+      const reduced = prefersReducedMotion();
+      gsap.from(bannerRef.current, {
+        opacity: 0,
+        y: reduced ? 0 : -10,
+        duration: reduced ? MOTION_DURATION.reduced : 0.28,
+        ease: MOTION_EASE.enter,
+        clearProps: 'transform,opacity',
+      });
+    },
+    { dependencies: [online] },
+  );
+
   if (online) {
     return null;
   }
 
   return (
     <div
+      ref={bannerRef}
       role="status"
       className="border-border bg-muted flex items-center justify-center gap-2 border-b px-4 py-2 text-xs font-medium"
     >

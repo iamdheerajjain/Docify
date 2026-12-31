@@ -1,6 +1,11 @@
+import { useRef } from 'react';
+
+import processingSpinnerAnimation from '@/assets/lottie/processing-spinner.json';
+import { LottieAnimation } from '@/components/LottieAnimation';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Spinner } from '@/components/ui/spinner';
+import { gsap, MOTION_DURATION, MOTION_EASE, prefersReducedMotion, useGSAP } from '@/lib/motion';
 import { CONVERSION_MESSAGES } from '../constants/messages';
 
 export interface ConversionProgressProps {
@@ -10,8 +15,25 @@ export interface ConversionProgressProps {
 }
 
 export function ConversionProgress({ status, percent = 0, onCancel }: ConversionProgressProps) {
+  const rootRef = useRef<HTMLDivElement | null>(null);
+
+  useGSAP(
+    () => {
+      if (!rootRef.current) return;
+      const reduced = prefersReducedMotion();
+      gsap.from(rootRef.current, {
+        opacity: 0,
+        y: reduced ? 0 : 10,
+        duration: reduced ? MOTION_DURATION.reduced : 0.3,
+        ease: MOTION_EASE.enter,
+        clearProps: 'transform,opacity',
+      });
+    },
+    { scope: rootRef },
+  );
+
   return (
-    <div className="border-border space-y-4 rounded-lg border p-6">
+    <div ref={rootRef} className="border-border space-y-4 rounded-lg border p-6">
       {status === 'uploading' ? (
         <div className="space-y-2">
           <div className="flex items-center justify-between text-sm">
@@ -22,7 +44,12 @@ export function ConversionProgress({ status, percent = 0, onCancel }: Conversion
         </div>
       ) : (
         <div className="flex items-center gap-3 text-sm font-medium">
-          <Spinner className="size-4" aria-hidden="true" />
+          <LottieAnimation
+            animationData={processingSpinnerAnimation}
+            className="size-5 shrink-0"
+            reducedFrame={15}
+            fallback={<Spinner className="size-4" aria-hidden="true" />}
+          />
           <span>{CONVERSION_MESSAGES.converting}</span>
         </div>
       )}

@@ -3,8 +3,11 @@ import { ArrowRight, CheckCircle2, Download } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { useInRouterContext, useNavigate } from 'react-router';
 
+import successCheckAnimation from '@/assets/lottie/success-check.json';
+import { LottieAnimation } from '@/components/LottieAnimation';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { getToolRoute } from '@/constants/routes';
+import { gsap, MOTION_DURATION, MOTION_EASE, prefersReducedMotion, useGSAP } from '@/lib/motion';
 import { recordRecentJob } from '@/lib/recentHistory';
 import { cn } from '@/lib/utils';
 import { CONVERSION_MESSAGES } from '../constants/messages';
@@ -34,24 +37,28 @@ function ContinueWithStrip({ result }: { readonly result: ConversionResultData }
       type: result.blob.type || 'application/pdf',
     });
     setPendingPipelineFile(targetSlug, file);
-    void navigate(getToolRoute(targetSlug));
+    void navigate(getToolRoute(targetSlug), { viewTransition: true });
   };
 
   return (
     <div className="border-border space-y-2 border-t pt-4">
-      <p className="text-muted-foreground text-xs font-medium">Continue with this PDF…</p>
+      <p className="text-muted-foreground text-xs font-medium">Continue with this PDF</p>
       <div className="flex flex-wrap gap-1.5">
         {PIPELINE_PDF_TARGETS.map((target) => (
           <Button
             key={target.slug}
+            data-gsap-pipeline-btn=""
             type="button"
             variant="outline"
             size="sm"
             onClick={() => handleContinue(target.slug)}
-            className="h-7 gap-1 px-2.5 text-xs"
+            className="group/pipe h-7 gap-1 px-2.5 text-xs"
           >
             <span>{target.label}</span>
-            <ArrowRight className="size-3" aria-hidden="true" />
+            <ArrowRight
+              className="size-3 transition-transform duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/pipe:translate-x-0.5"
+              aria-hidden="true"
+            />
           </Button>
         ))}
       </div>
@@ -66,10 +73,46 @@ export interface ConversionResultProps {
 
 export function ConversionResult({ result, onReset }: ConversionResultProps) {
   const headingRef = useRef<HTMLHeadingElement | null>(null);
+  const rootRef = useRef<HTMLDivElement | null>(null);
   const downloadUrl = useObjectUrl(result.blob);
   const inRouter = useInRouterContext();
   const isPdfResult =
     result.fileName.toLowerCase().endsWith('.pdf') || result.blob.type === 'application/pdf';
+
+  useGSAP(
+    () => {
+      const reduced = prefersReducedMotion();
+      const tl = gsap.timeline({
+        defaults: {
+          ease: MOTION_EASE.enter,
+          duration: reduced ? MOTION_DURATION.reduced : 0.36,
+        },
+      });
+
+      tl.from(rootRef.current, {
+        opacity: 0,
+        y: reduced ? 0 : 12,
+        clearProps: 'transform,opacity',
+      });
+
+      const pipelineBtns = rootRef.current?.querySelectorAll('[data-gsap-pipeline-btn]');
+      if (pipelineBtns && pipelineBtns.length > 0 && !reduced) {
+        tl.from(
+          pipelineBtns,
+          {
+            opacity: 0,
+            y: 8,
+            duration: 0.28,
+            stagger: 0.03,
+            ease: MOTION_EASE.enter,
+            clearProps: 'transform,opacity',
+          },
+          '-=0.18',
+        );
+      }
+    },
+    { scope: rootRef },
+  );
 
   useEffect(() => {
     headingRef.current?.focus();
@@ -83,17 +126,27 @@ export function ConversionResult({ result, onReset }: ConversionResultProps) {
   }, [result.fileName, result.sizeBytes]);
 
   return (
-    <div className="border-border xs:p-6 space-y-5 rounded-lg border p-4">
+    <div ref={rootRef} className="border-border xs:p-6 space-y-5 rounded-lg border p-4">
       <div className="flex items-start gap-3">
-        <CheckCircle2 className="text-foreground mt-0.5 size-5 shrink-0" aria-hidden="true" />
+        <LottieAnimation
+          animationData={successCheckAnimation}
+          loop={false}
+          reducedFrame={47}
+          className="mt-0.5 size-7 shrink-0"
+          fallback={
+            <CheckCircle2 className="text-foreground mt-0.5 size-5 shrink-0" aria-hidden="true" />
+          }
+        />
         <div className="min-w-0 flex-1 space-y-1">
-          <h2 ref={headingRef} tabIndex={-1} className="text-base font-semibold outline-none">
+          <h2 ref={headingRef} tabIndex={-1} className="text-base font-medium outline-none">
             Ready to download
           </h2>
           <div className="text-foreground text-sm">
             <MiddleTruncatedName fileName={result.fileName} />
           </div>
-          <p className="text-muted-foreground text-sm">{formatBytes(result.sizeBytes)}</p>
+          <p className="text-muted-foreground text-sm tabular-nums">
+            {formatBytes(result.sizeBytes)}
+          </p>
         </div>
       </div>
 
@@ -104,10 +157,13 @@ export function ConversionResult({ result, onReset }: ConversionResultProps) {
             download={result.fileName}
             className={cn(
               buttonVariants({ variant: 'default', size: 'lg' }),
-              'flex-1 gap-2 pointer-coarse:min-h-11',
+              'group/dl flex-1 gap-2 pointer-coarse:min-h-11',
             )}
           >
-            <Download className="size-4" aria-hidden="true" />
+            <Download
+              className="size-4 transition-transform duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/dl:translate-y-0.5"
+              aria-hidden="true"
+            />
             <span>{CONVERSION_MESSAGES.download}</span>
           </a>
         ) : null}

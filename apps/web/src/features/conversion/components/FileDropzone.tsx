@@ -2,6 +2,8 @@ import type { ToolDefinition } from '@repo/shared';
 import { Upload } from 'lucide-react';
 import { useId, useRef, useState, type DragEvent } from 'react';
 
+import uploadArrowAnimation from '@/assets/lottie/upload-arrow.json';
+import { LottieAnimation } from '@/components/LottieAnimation';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { CONVERSION_MESSAGES } from '../constants/messages';
@@ -65,7 +67,7 @@ export function FileDropzone({
       onDragLeave={handleDragLeave}
       onDrop={handleDrop}
       className={cn(
-        'border-border flex flex-col items-center justify-center rounded-lg border border-dashed text-center transition-colors',
+        'group/drop border-border hover:border-foreground/25 flex flex-col items-center justify-center rounded-lg border border-dashed text-center transition-colors duration-150 [contain:layout_style]',
         compact
           ? 'gap-2 px-4 py-5'
           : 'gap-5 px-5 py-[clamp(2rem,7dvh,3.5rem)] md:flex-row md:justify-between md:px-[clamp(1.75rem,3vw,3rem)] md:py-[clamp(2.5rem,7dvh,4rem)] md:text-left',
@@ -92,8 +94,13 @@ export function FileDropzone({
       />
       {compact ? (
         <>
-          <div className="bg-muted rounded-full p-2.5">
-            <Upload className="text-muted-foreground size-5" aria-hidden="true" />
+          <div className="bg-muted rounded-full p-2">
+            <LottieAnimation
+              animationData={uploadArrowAnimation}
+              className="size-6"
+              reducedFrame={0}
+              fallback={<Upload className="text-muted-foreground size-5" aria-hidden="true" />}
+            />
           </div>
           <Button
             type="button"
@@ -109,8 +116,15 @@ export function FileDropzone({
       ) : (
         <>
           <div className="flex flex-col items-center gap-3 md:flex-row md:items-center md:gap-4">
-            <div className="bg-muted shrink-0 rounded-xl p-3.5 md:p-4">
-              <Upload className="text-muted-foreground size-6 md:size-7" aria-hidden="true" />
+            <div className="bg-muted shrink-0 rounded-xl p-3 md:p-3.5">
+              <LottieAnimation
+                animationData={uploadArrowAnimation}
+                className="size-7 md:size-8"
+                reducedFrame={0}
+                fallback={
+                  <Upload className="text-muted-foreground size-6 md:size-7" aria-hidden="true" />
+                }
+              />
             </div>
             <div className="space-y-1">
               <p className="text-foreground hidden text-lg font-medium md:block">{dropHint}</p>

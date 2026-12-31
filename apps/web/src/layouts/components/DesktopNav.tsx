@@ -45,8 +45,13 @@ export function DesktopNav() {
                       <li key={tool.slug}>
                         <NavigationMenuLink
                           closeOnClick
+                          className="micro-press group/navitem"
                           render={
-                            <Link to={getToolRoute(tool.slug)} onClick={() => setOpenValue(null)} />
+                            <Link
+                              to={getToolRoute(tool.slug)}
+                              viewTransition
+                              onClick={() => setOpenValue(null)}
+                            />
                           }
                         >
                           <ToolIcon
