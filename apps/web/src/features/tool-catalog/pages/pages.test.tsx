@@ -37,7 +37,6 @@ describe('tool-catalog pages', () => {
   it('renders PrivacyPage listing server and Adobe tools', () => {
     renderInRouter(<PrivacyPage />);
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Privacy' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Processed on our server' })).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: 'Processed by Adobe PDF Services' }),

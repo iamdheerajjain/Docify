@@ -8,7 +8,7 @@ export function SiteFooter() {
   return (
     <footer className="mt-auto">
       <Separator />
-      <div className="app-container flex flex-wrap items-center justify-between gap-3 py-6 text-sm">
+      <div className="app-container flex h-[clamp(3.25rem,6dvh,4rem)] flex-wrap items-center justify-between gap-3 text-sm">
         <p className="text-muted-foreground">{SITE_NAME}</p>
         <Link
           to={ROUTES.privacy}
