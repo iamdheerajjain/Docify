@@ -23,6 +23,9 @@ export function createConcurrencyLimiter(options?: ConcurrencyLimitOptions): Req
         return;
       }
       released = true;
+      res.off('finish', release);
+      res.off('close', release);
+      req.off('aborted', release);
       active = Math.max(0, active - 1);
       const nextJob = queue.shift();
       if (nextJob) {
@@ -31,7 +34,7 @@ export function createConcurrencyLimiter(options?: ConcurrencyLimitOptions): Req
     };
 
     const start = (): void => {
-      if (res.destroyed || res.writableEnded) {
+      if (req.destroyed || res.destroyed || res.writableEnded) {
         const nextJob = queue.shift();
         if (nextJob) {
           nextJob();
