@@ -178,7 +178,7 @@ export default function QrGeneratorPage() {
 
         {pngUrl && pdfUrl && value.trim() ? (
           <div className="space-y-4 rounded-2xl border p-4">
-            <div className="flex justify-center rounded bg-white p-4">
+            <div className="flex justify-center rounded-2xl bg-white p-4">
               <img
                 src={pngUrl}
                 alt={kind === 'qr' ? 'Generated QR code' : 'Generated barcode'}
@@ -197,7 +197,7 @@ export default function QrGeneratorPage() {
               <a
                 href={pdfUrl}
                 download={`${kind}-code.pdf`}
-                className="border-input bg-background hover:bg-accent inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-md border px-4 text-sm font-medium"
+                className="border-input bg-background hover:bg-accent inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-full border px-5 text-sm font-medium transition-colors"
               >
                 <Download className="size-4" />
                 Download PDF

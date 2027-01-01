@@ -51,7 +51,7 @@ export function MobileNav() {
                         to={getToolRoute(tool.slug)}
                         viewTransition
                         onClick={() => setOpen(false)}
-                        className="micro-press hover:bg-muted focus-visible:ring-ring flex min-h-10 items-center gap-2.5 rounded-lg px-2 py-2 text-sm outline-none focus-visible:ring-2 pointer-coarse:min-h-11"
+                        className="micro-press hover:bg-muted focus-visible:ring-ring flex min-h-10 items-center gap-2.5 rounded-full px-3 py-2 text-sm outline-none focus-visible:ring-2 pointer-coarse:min-h-11"
                       >
                         <ToolIcon
                           slug={tool.slug}
@@ -69,7 +69,7 @@ export function MobileNav() {
               to={ROUTES.privacy}
               viewTransition
               onClick={() => setOpen(false)}
-              className="hover:bg-muted focus-visible:ring-ring flex min-h-10 items-center rounded-lg px-2 py-2 text-sm outline-none focus-visible:ring-2 pointer-coarse:min-h-11"
+              className="hover:bg-muted focus-visible:ring-ring flex min-h-10 items-center rounded-full px-3 py-2 text-sm outline-none focus-visible:ring-2 pointer-coarse:min-h-11"
             >
               Privacy
             </Link>

@@ -39,14 +39,14 @@ export function SiteHeader() {
           to={ROUTES.home}
           viewTransition
           data-gsap-header-item=""
-          className="text-foreground focus-visible:ring-ring flex shrink-0 items-center gap-2 rounded-md px-1 py-1 text-base font-medium tracking-tight outline-none focus-visible:ring-2"
+          className="text-foreground focus-visible:ring-ring flex shrink-0 items-center gap-2 rounded-full px-2 py-1 text-base font-medium tracking-tight outline-none focus-visible:ring-2"
         >
           <img
             src="/favicon.svg"
             alt=""
             width={24}
             height={24}
-            className="size-6 shrink-0"
+            className="size-6 shrink-0 rounded-full dark:invert"
             aria-hidden="true"
           />
           <span>{SITE_NAME}</span>

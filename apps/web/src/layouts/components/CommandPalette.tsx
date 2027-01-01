@@ -185,7 +185,7 @@ export function CommandPalette() {
               />
               <Button
                 type="button"
-                variant="ghost"
+                variant="outline"
                 size="sm"
                 onClick={() => handleClose()}
                 className="text-muted-foreground h-7 shrink-0 px-2 font-mono text-xs"
@@ -263,7 +263,7 @@ export function CommandPalette() {
       >
         <Search className="size-3.5" aria-hidden="true" />
         <span className="text-xs">Search</span>
-        <kbd className="bg-muted rounded px-1.5 py-0.5 font-mono text-[0.6875rem]">Ctrl K</kbd>
+        <kbd className="bg-muted rounded-full px-2 py-0.5 font-mono text-[0.6875rem]">Ctrl K</kbd>
       </Button>
 
       <Button

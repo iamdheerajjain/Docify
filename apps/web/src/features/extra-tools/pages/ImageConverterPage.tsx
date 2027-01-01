@@ -125,7 +125,7 @@ function ImageLivePreview({
       <img
         src={stats.originalUrl}
         alt="Selected preview"
-        className="size-16 rounded border object-cover"
+        className="size-16 rounded-xl border object-cover"
       />
       <div className="space-y-1">
         <div>

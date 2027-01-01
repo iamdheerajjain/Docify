@@ -36,7 +36,7 @@ export default function ResizePdfPage() {
               id="resize-size"
               value={pageSize}
               onChange={(event) => setPageSize(event.target.value as TargetPageSize)}
-              className="border-input bg-background flex h-9 w-full rounded-md border px-3 text-sm"
+              className="border-input bg-background flex h-9 w-full rounded-full border px-4 text-sm"
             >
               <option value="a4">A4 (210 × 297 mm)</option>
               <option value="letter">Letter (8.5 × 11 in)</option>

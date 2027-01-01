@@ -151,7 +151,7 @@ export default function SignPdfPage() {
               onPointerMove={moveDraw}
               onPointerUp={endDraw}
               onPointerLeave={endDraw}
-              className="bg-background h-36 w-full cursor-crosshair touch-none rounded-md border"
+              className="bg-background h-36 w-full cursor-crosshair touch-none rounded-2xl border"
             />
           </Field>
         ) : null}
@@ -169,7 +169,7 @@ export default function SignPdfPage() {
               <img
                 src={signatureDataUrl}
                 alt="Uploaded signature preview"
-                className="bg-background mt-2 max-h-24 rounded border p-2"
+                className="bg-background mt-2 max-h-24 rounded-xl border p-2"
               />
             ) : null}
           </Field>
@@ -182,7 +182,7 @@ export default function SignPdfPage() {
               id="sign-pos"
               value={position}
               onChange={(event) => setPosition(event.target.value as SignPosition)}
-              className="border-input bg-background flex h-9 w-full rounded-md border px-3 text-sm"
+              className="border-input bg-background flex h-9 w-full rounded-full border px-4 text-sm"
             >
               <option value="bottom-right">Bottom right</option>
               <option value="bottom-left">Bottom left</option>
@@ -198,7 +198,7 @@ export default function SignPdfPage() {
               id="sign-page"
               value={page}
               onChange={(event) => setPage(event.target.value as SignPageTarget)}
-              className="border-input bg-background flex h-9 w-full rounded-md border px-3 text-sm"
+              className="border-input bg-background flex h-9 w-full rounded-full border px-4 text-sm"
             >
               <option value="last">Last page</option>
               <option value="first">First page</option>

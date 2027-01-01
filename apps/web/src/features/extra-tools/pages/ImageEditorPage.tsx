@@ -241,11 +241,11 @@ export default function ImageEditorPage() {
                   Output: {preview.width} × {preview.height}px ({formatBytes(preview.sizeBytes)})
                 </span>
               </div>
-              <div className="bg-muted flex justify-center overflow-hidden rounded p-3">
+              <div className="bg-muted flex justify-center overflow-hidden rounded-xl p-3">
                 <img
                   src={preview.url}
                   alt="Edited preview"
-                  className="max-h-64 max-w-full rounded object-contain"
+                  className="max-h-64 max-w-full rounded-lg object-contain"
                 />
               </div>
               <div className="flex flex-col gap-2 sm:flex-row">

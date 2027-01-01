@@ -201,7 +201,10 @@ export default function InspectPdfPage() {
               <div className="text-muted-foreground mb-1">Fonts ({info.fonts.length}):</div>
               <div className="flex flex-wrap gap-1.5">
                 {info.fonts.map((font) => (
-                  <span key={font} className="bg-muted rounded px-2 py-0.5 font-mono text-xs">
+                  <span
+                    key={font}
+                    className="bg-muted rounded-full px-2.5 py-0.5 font-mono text-xs"
+                  >
                     {font}
                   </span>
                 ))}
@@ -254,7 +257,7 @@ export default function InspectPdfPage() {
                 <a
                   href={downloadUrl}
                   download="updated-metadata.pdf"
-                  className="border-input bg-background hover:bg-accent hover:text-accent-foreground inline-flex h-9 items-center justify-center rounded-md border px-4 text-sm font-medium shadow-xs transition-colors"
+                  className="border-input bg-background hover:bg-accent hover:text-accent-foreground inline-flex h-9 items-center justify-center rounded-full border px-4 text-sm font-medium shadow-xs transition-colors"
                 >
                   <Download className="mr-2 size-4" />
                   Download Updated PDF

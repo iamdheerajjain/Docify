@@ -228,7 +228,7 @@ export default function RedactPdfPage() {
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
-            className="bg-muted relative mx-auto max-w-xl cursor-crosshair touch-none overflow-hidden rounded-md border select-none"
+            className="bg-muted relative mx-auto max-w-xl cursor-crosshair touch-none overflow-hidden rounded-2xl border select-none"
           >
             {loadingPreview ? (
               <div className="text-muted-foreground flex h-64 items-center justify-center text-sm">
@@ -290,7 +290,7 @@ export default function RedactPdfPage() {
               <a
                 href={downloadUrl}
                 download="redacted.pdf"
-                className="border-input bg-background hover:bg-accent hover:text-accent-foreground inline-flex h-9 items-center justify-center rounded-md border px-4 text-sm font-medium shadow-xs transition-colors"
+                className="border-input bg-background hover:bg-accent hover:text-accent-foreground inline-flex h-9 items-center justify-center rounded-full border px-4 text-sm font-medium shadow-xs transition-colors"
               >
                 <Download className="mr-2 size-4" />
                 Download Redacted PDF

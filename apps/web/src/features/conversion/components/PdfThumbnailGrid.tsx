@@ -124,7 +124,7 @@ export function PdfThumbnailGrid({
 
   if (loading) {
     return (
-      <div className="text-muted-foreground flex items-center gap-2 rounded-md border p-4 text-sm">
+      <div className="text-muted-foreground flex items-center gap-2 rounded-2xl border p-4 text-sm">
         <Loader2 className="size-4 animate-spin" />
         Loading page thumbnails…
       </div>
@@ -155,7 +155,7 @@ export function PdfThumbnailGrid({
           const thumbUrl = thumbs[tile.pageNumber];
           const isDimmed = mode === 'organize' ? tile.deleted : !tile.selected;
 
-          const tileClass = `group relative rounded-md border p-2 transition ${
+          const tileClass = `group relative rounded-xl border p-2 transition ${
             isDimmed
               ? 'border-dashed opacity-45'
               : mode !== 'organize' && tile.selected
@@ -164,7 +164,7 @@ export function PdfThumbnailGrid({
           }`;
 
           const thumbBody = (
-            <div className="bg-muted flex aspect-[3/4] items-center justify-center overflow-hidden rounded">
+            <div className="bg-muted flex aspect-[3/4] items-center justify-center overflow-hidden rounded-lg">
               {thumbUrl ? (
                 <img
                   src={thumbUrl}
