@@ -2,6 +2,7 @@ import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import type { Response } from 'express';
 
+import { AppError } from '../errors/AppError';
 import type { JobWorkspace } from '../storage/jobWorkspace';
 import { buildContentDisposition } from './contentDisposition';
 
@@ -14,6 +15,9 @@ export interface SendFileOptions {
 
 export async function sendFileAndCleanup(res: Response, options: SendFileOptions): Promise<void> {
   const fileInfo = await stat(options.filePath);
+  if (fileInfo.size === 0) {
+    throw new AppError('CONVERSION_FAILED');
+  }
 
   res.setHeader('Content-Type', options.contentType);
   res.setHeader('Content-Length', String(fileInfo.size));

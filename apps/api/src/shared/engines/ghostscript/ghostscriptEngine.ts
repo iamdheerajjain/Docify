@@ -1,9 +1,17 @@
-import { rm, writeFile } from 'node:fs/promises';
+import { rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import type { CompressPdfOptions } from '@repo/shared';
 
+import { AppError } from '@/shared/errors/AppError';
 import { runBinary } from '@/shared/utils/runBinary';
 import type { PdfGrayscaleEngine, PdfLocalCompressEngine, PdfToPdfaEngine } from '../engine.types';
+
+async function assertNonEmptyOutput(outputPath: string): Promise<void> {
+  const info = await stat(outputPath);
+  if (info.size === 0) {
+    throw new AppError('CONVERSION_FAILED');
+  }
+}
 
 const DEFAULT_SRGB_ICC_PATH = '/usr/share/color/icc/ghostscript/srgb.icc';
 
@@ -65,6 +73,7 @@ export function createGhostscriptPdfaEngine(
           ],
           { signal },
         );
+        await assertNonEmptyOutput(outputPath);
       } finally {
         await rm(pdfaDefPath, { force: true });
       }
@@ -90,6 +99,7 @@ export function createGhostscriptGrayscaleEngine(): PdfGrayscaleEngine {
         ],
         { signal },
       );
+      await assertNonEmptyOutput(outputPath);
     },
   };
 }
@@ -125,6 +135,7 @@ export function createGhostscriptLocalCompressEngine(): PdfLocalCompressEngine {
         ],
         { signal },
       );
+      await assertNonEmptyOutput(outputPath);
     },
   };
 }

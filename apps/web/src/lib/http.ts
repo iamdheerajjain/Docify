@@ -137,6 +137,16 @@ export function uploadFormData(options: UploadRequestOptions): Promise<UploadRes
       cleanup();
       const responseBlob = xhr.response instanceof Blob ? xhr.response : new Blob();
       if (xhr.status >= 200 && xhr.status < 300) {
+        if (responseBlob.size === 0) {
+          reject(
+            new ApiError(
+              'CONVERSION_FAILED',
+              xhr.status,
+              'The server returned an empty file. Please try again.',
+            ),
+          );
+          return;
+        }
         resolve({
           blob: responseBlob,
           contentDisposition: xhr.getResponseHeader('Content-Disposition'),
