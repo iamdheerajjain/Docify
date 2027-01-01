@@ -5,11 +5,11 @@ import { useEffect, useState } from 'react';
 
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
-import { Field, FieldDescription, FieldLabel } from '@/components/ui/field';
+import { Field, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { ToolPageShell } from '@/features/conversion';
-import { encodeCode128B } from '@/lib/code128';
+import { encodeCode128B, sanitizeCode128B } from '@/lib/code128';
 import { buildSingleJpegPdfBlob } from '@/lib/singleImagePdf';
 
 type CodeKind = 'qr' | 'barcode';
@@ -59,7 +59,8 @@ export default function QrGeneratorPage() {
             ctx.fillText(label.trim(), canvas.width / 2, qrCanvas.height + 20);
           }
         } else {
-          const pattern = encodeCode128B(trimmed);
+          const sanitized = sanitizeCode128B(trimmed);
+          const pattern = encodeCode128B(sanitized);
           const barWidth = 3;
           const quiet = 24;
           const barHeight = 110;
@@ -78,7 +79,7 @@ export default function QrGeneratorPage() {
           }
           ctx.font = '16px monospace';
           ctx.textAlign = 'center';
-          ctx.fillText(trimmed, canvas.width / 2, quiet + barHeight + 20);
+          ctx.fillText(sanitized, canvas.width / 2, quiet + barHeight + 20);
           if (label.trim()) {
             ctx.font = '16px sans-serif';
             ctx.fillText(label.trim(), canvas.width / 2, quiet + barHeight + 48);
@@ -105,6 +106,8 @@ export default function QrGeneratorPage() {
         setPdfUrl(nextPdfUrl);
       } catch (err) {
         if (!cancelled) {
+          setPngUrl(null);
+          setPdfUrl(null);
           setError(err instanceof Error ? err.message : 'Could not generate code.');
         }
       }
@@ -209,10 +212,6 @@ export default function QrGeneratorPage() {
             {value.trim() ? 'Generating…' : 'Enter text to generate'}
           </Button>
         )}
-
-        <FieldDescription>
-          Generated completely in your browser — nothing is sent to a server.
-        </FieldDescription>
       </div>
     </ToolPageShell>
   );

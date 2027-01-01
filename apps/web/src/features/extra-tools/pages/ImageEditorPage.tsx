@@ -223,9 +223,11 @@ export default function ImageEditorPage() {
                 min={10}
                 max={100}
                 value={quality}
-                onChange={(e) =>
-                  setQuality(Math.min(100, Math.max(10, Number(e.target.value) || 85)))
-                }
+                onChange={(e) => {
+                  const raw = Number(e.target.value);
+                  if (!Number.isNaN(raw)) setQuality(raw);
+                }}
+                onBlur={() => setQuality((q) => Math.min(100, Math.max(10, q || 85)))}
               />
             </Field>
           </div>

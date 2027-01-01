@@ -29,6 +29,7 @@ export function CommandPalette() {
   const itemRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const dialogOverlayRef = useRef<HTMLDivElement | null>(null);
   const dialogPanelRef = useRef<HTMLDivElement | null>(null);
+  const restoreFocusTimerRef = useRef<number | null>(null);
   const navigate = useNavigate();
   const allGroups = useToolGroups();
 
@@ -64,7 +65,13 @@ export function CommandPalette() {
     if (restoreFocus) {
       const target = lastTriggerRef.current;
       lastTriggerRef.current = null;
-      window.setTimeout(() => target?.focus(), 0);
+      if (restoreFocusTimerRef.current !== null) {
+        window.clearTimeout(restoreFocusTimerRef.current);
+      }
+      restoreFocusTimerRef.current = window.setTimeout(() => {
+        restoreFocusTimerRef.current = null;
+        target?.focus();
+      }, 0);
     } else {
       lastTriggerRef.current = null;
     }
@@ -102,6 +109,14 @@ export function CommandPalette() {
       document.body.style.overflow = prevOverflow;
     };
   }, [open]);
+
+  useEffect(() => {
+    return () => {
+      if (restoreFocusTimerRef.current !== null) {
+        window.clearTimeout(restoreFocusTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (open) {

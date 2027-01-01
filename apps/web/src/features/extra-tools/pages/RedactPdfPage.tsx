@@ -34,6 +34,12 @@ export default function RedactPdfPage() {
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
   const stageRef = useRef<HTMLDivElement | null>(null);
 
+  useEffect(() => {
+    return () => {
+      if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+    };
+  }, [downloadUrl]);
+
   const activeFile = selection.items[0]?.file ?? null;
 
   useEffect(() => {
@@ -42,6 +48,7 @@ export default function RedactPdfPage() {
     }
     let cancelled = false;
     let objectUrl: string | null = null;
+    const controller = new AbortController();
     const loadPreview = async () => {
       setLoadingPreview(true);
       setError(null);
@@ -52,6 +59,7 @@ export default function RedactPdfPage() {
         const response = await fetch(`${env.apiBaseUrl}/tools/pdf-page-preview`, {
           method: 'POST',
           body: formData,
+          signal: controller.signal,
         });
         if (!response.ok) {
           throw new Error('Could not render page preview.');
@@ -61,7 +69,7 @@ export default function RedactPdfPage() {
         objectUrl = URL.createObjectURL(blob);
         setPreviewUrl(objectUrl);
       } catch (err) {
-        if (!cancelled) {
+        if (!cancelled && !(err instanceof DOMException && err.name === 'AbortError')) {
           setError(err instanceof Error ? err.message : 'Could not render page preview.');
         }
       } finally {
@@ -71,6 +79,7 @@ export default function RedactPdfPage() {
     void loadPreview();
     return () => {
       cancelled = true;
+      controller.abort();
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
   }, [activeFile, pageNumber]);
@@ -129,7 +138,6 @@ export default function RedactPdfPage() {
         throw new Error(body?.error?.message ?? 'Redaction failed.');
       }
       const blob = await response.blob();
-      if (downloadUrl) URL.revokeObjectURL(downloadUrl);
       setDownloadUrl(URL.createObjectURL(blob));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Redaction failed.');
@@ -139,7 +147,6 @@ export default function RedactPdfPage() {
   };
 
   const handleReset = () => {
-    if (downloadUrl) URL.revokeObjectURL(downloadUrl);
     setDownloadUrl(null);
     setPreviewUrl(null);
     setBoxes([]);

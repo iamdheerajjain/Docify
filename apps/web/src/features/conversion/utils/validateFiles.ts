@@ -29,6 +29,11 @@ export function validateFiles(
       continue;
     }
 
+    if (file.size === 0) {
+      errorMessage = 'This file is empty. Choose a valid file.';
+      continue;
+    }
+
     if (file.size > MAX_FILE_SIZE_BYTES) {
       errorMessage = 'Each file must be 25 MB or smaller.';
       continue;

@@ -31,6 +31,13 @@ export function createConcurrencyLimiter(options?: ConcurrencyLimitOptions): Req
     };
 
     const start = (): void => {
+      if (res.destroyed || res.writableEnded) {
+        const nextJob = queue.shift();
+        if (nextJob) {
+          nextJob();
+        }
+        return;
+      }
       active += 1;
       res.once('finish', release);
       res.once('close', release);
@@ -48,6 +55,21 @@ export function createConcurrencyLimiter(options?: ConcurrencyLimitOptions): Req
       return;
     }
 
-    queue.push(start);
+    const cancelQueued = (): void => {
+      const idx = queue.indexOf(queuedStart);
+      if (idx !== -1) {
+        queue.splice(idx, 1);
+      }
+    };
+
+    const queuedStart = (): void => {
+      res.off('close', cancelQueued);
+      req.off('aborted', cancelQueued);
+      start();
+    };
+
+    res.once('close', cancelQueued);
+    req.once('aborted', cancelQueued);
+    queue.push(queuedStart);
   };
 }

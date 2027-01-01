@@ -115,8 +115,17 @@ const CODE128_PATTERNS: readonly string[] = [
 const START_B = 104;
 const STOP_CODE = 106;
 
+export function sanitizeCode128B(text: string): string {
+  return text.replace(/[^\x20-\x7e]/g, '');
+}
+
 export function encodeCode128B(text: string): string {
-  const sanitized = text.replace(/[^\x20-\x7e]/g, '');
+  const sanitized = sanitizeCode128B(text);
+  if (sanitized.length === 0) {
+    throw new Error(
+      'Code 128 barcodes require standard ASCII characters (letters, numbers, punctuation).',
+    );
+  }
   const codes: number[] = [START_B];
   let checksum = START_B;
 

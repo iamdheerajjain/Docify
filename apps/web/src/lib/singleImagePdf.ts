@@ -1,6 +1,6 @@
 /**
  * Builds a valid single-page A4 PDF containing a centered JPEG image (DCTDecode).
- * Zero dependencies — runs 100% in the browser.
+ * Zero dependencies - runs 100% in the browser.
  */
 export function buildSingleJpegPdfBlob(
   jpegBytes: Uint8Array,

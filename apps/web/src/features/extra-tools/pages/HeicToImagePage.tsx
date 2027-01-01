@@ -1,6 +1,6 @@
 import { getToolDefinition } from '@repo/shared';
 import { AlertCircle, Download, Loader2 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
@@ -28,14 +28,18 @@ export default function HeicToImagePage() {
     null,
   );
 
+  useEffect(() => {
+    const url = result?.url;
+    return () => {
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [result?.url]);
+
   const handleConvert = async () => {
     if (!activeFile) return;
     setConverting(true);
     setError(null);
-    if (result) {
-      URL.revokeObjectURL(result.url);
-      setResult(null);
-    }
+    setResult(null);
     try {
       const mod = await import('heic2any');
       const heic2any = mod.default;
@@ -65,7 +69,6 @@ export default function HeicToImagePage() {
   };
 
   const handleReset = () => {
-    if (result) URL.revokeObjectURL(result.url);
     setResult(null);
     setError(null);
     selection.clearFiles();
@@ -145,7 +148,7 @@ export default function HeicToImagePage() {
           )}
 
           <FieldDescription>
-            Decoded via WebAssembly (heic2any) directly inside your browser — zero server upload.
+            Decoded via WebAssembly (heic2any) directly inside your browser - zero server upload.
           </FieldDescription>
         </div>
       )}

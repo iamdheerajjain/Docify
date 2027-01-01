@@ -1,6 +1,6 @@
 import { getToolDefinition, type PdfInspectionResult } from '@repo/shared';
 import { AlertCircle, Download, Loader2 } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
@@ -32,6 +32,12 @@ export default function InspectPdfPage() {
   const [subject, setSubject] = useState('');
   const [keywords, setKeywords] = useState('');
   const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+    };
+  }, [downloadUrl]);
 
   const handleInspect = async () => {
     const file = selection.items[0]?.file;
@@ -93,7 +99,6 @@ export default function InspectPdfPage() {
         throw new Error(body?.error?.message ?? 'Could not update PDF metadata.');
       }
       const blob = await response.blob();
-      if (downloadUrl) URL.revokeObjectURL(downloadUrl);
       setDownloadUrl(URL.createObjectURL(blob));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not update PDF metadata.');
@@ -103,7 +108,6 @@ export default function InspectPdfPage() {
   };
 
   const handleReset = () => {
-    if (downloadUrl) URL.revokeObjectURL(downloadUrl);
     setDownloadUrl(null);
     setInfo(null);
     setError(null);

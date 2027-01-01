@@ -13,6 +13,7 @@ export default tseslint.config(
       '**/dist/**',
       '**/build/**',
       '**/coverage/**',
+      '.agents/**',
       'apps/web/src/components/ui/**',
     ],
   },

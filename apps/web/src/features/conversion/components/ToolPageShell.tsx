@@ -68,11 +68,17 @@ export function ToolPageShell({ tool, statusMessage = '', children }: ToolPageSh
       <title>{`${tool.title} - ${SITE_NAME}`}</title>
       <meta name="description" content={tool.description} />
 
-      <div className="mx-auto mb-8 max-w-2xl space-y-2 text-center sm:space-y-3">
-        <h1 data-gsap-tool-header="" className="text-3xl leading-[1.15] font-medium tracking-tight">
+      <div className="mx-auto mb-8 max-w-3xl space-y-2 text-center sm:space-y-3">
+        <h1
+          data-gsap-tool-header=""
+          className="text-3xl leading-[1.15] font-medium tracking-tight text-balance"
+        >
           {tool.title}
         </h1>
-        <p data-gsap-tool-header="" className="text-muted-foreground text-base leading-relaxed">
+        <p
+          data-gsap-tool-header=""
+          className="text-muted-foreground text-base leading-relaxed text-balance"
+        >
           {tool.description}
         </p>
       </div>

@@ -1,4 +1,4 @@
-import type { ToolSlug } from '@repo/shared';
+import { isToolSlug, type ToolSlug } from '@repo/shared';
 import { ArrowRight, CheckCircle2, Download } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { useInRouterContext, useNavigate } from 'react-router';
@@ -116,13 +116,15 @@ export function ConversionResult({ result, onReset }: ConversionResultProps) {
 
   useEffect(() => {
     headingRef.current?.focus();
-    const pathSlug = window.location.pathname.replace(/^\/+/, '').split('/')[0] ?? 'compress-pdf';
-    recordRecentJob({
-      toolSlug: pathSlug as ToolSlug,
-      toolTitle: document.title.replace(/\s*-\s*Docify\s*$/i, '') || 'Docify',
-      fileName: result.fileName,
-      sizeBytes: result.sizeBytes,
-    });
+    const pathSlug = window.location.pathname.replace(/^\/+/, '').split('/')[0] ?? '';
+    if (isToolSlug(pathSlug)) {
+      recordRecentJob({
+        toolSlug: pathSlug,
+        toolTitle: document.title.replace(/\s*-\s*Docify\s*$/i, '') || 'Docify',
+        fileName: result.fileName,
+        sizeBytes: result.sizeBytes,
+      });
+    }
   }, [result.fileName, result.sizeBytes]);
 
   return (

@@ -1,5 +1,5 @@
 import type { ToolDefinition } from '@repo/shared';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import type { SelectedFileItem } from '../types/conversion.types';
 import { consumePendingPipelineFile } from '../utils/pipelineStore';
@@ -35,6 +35,11 @@ export function useFileSelection(tool: ToolDefinition): UseFileSelectionResult {
     return result.accepted.map((file) => ({ id: createFileId(), file }));
   });
   const [validationError, setValidationError] = useState<string | null>(null);
+  const itemsLengthRef = useRef(items.length);
+
+  useEffect(() => {
+    itemsLengthRef.current = items.length;
+  }, [items.length]);
 
   const addFiles = useCallback(
     (incoming: readonly File[]): void => {
@@ -42,18 +47,16 @@ export function useFileSelection(tool: ToolDefinition): UseFileSelectionResult {
         return;
       }
 
-      setItems((current) => {
-        const result = validateFiles(incoming, current.length, tool);
-        setValidationError(result.errorMessage);
-        if (result.accepted.length === 0) {
-          return current;
-        }
-        const added: SelectedFileItem[] = result.accepted.map((file) => ({
-          id: createFileId(),
-          file,
-        }));
-        return [...current, ...added];
-      });
+      const result = validateFiles(incoming, itemsLengthRef.current, tool);
+      setValidationError(result.errorMessage);
+      if (result.accepted.length === 0) {
+        return;
+      }
+      const added: SelectedFileItem[] = result.accepted.map((file) => ({
+        id: createFileId(),
+        file,
+      }));
+      setItems((current) => [...current, ...added]);
     },
     [tool],
   );

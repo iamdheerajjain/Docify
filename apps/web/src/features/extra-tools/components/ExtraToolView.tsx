@@ -1,6 +1,6 @@
 import { getToolDefinition, type ToolSlug } from '@repo/shared';
 import { AlertCircle, CheckCircle2, Download, Loader2 } from 'lucide-react';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
@@ -65,6 +65,12 @@ export function ExtraToolView({
   const [batchError, setBatchError] = useState<string | null>(null);
   const [batchZipUrl, setBatchZipUrl] = useState<string | null>(null);
 
+  useEffect(() => {
+    return () => {
+      if (batchZipUrl) URL.revokeObjectURL(batchZipUrl);
+    };
+  }, [batchZipUrl]);
+
   const selectedFiles = useMemo(() => selection.items.map((item) => item.file), [selection.items]);
 
   const isMultiBatch = batchMode && selectedFiles.length > 1;
@@ -78,10 +84,7 @@ export function ExtraToolView({
 
   const runBatchZip = async (): Promise<void> => {
     setBatchError(null);
-    if (batchZipUrl) {
-      URL.revokeObjectURL(batchZipUrl);
-      setBatchZipUrl(null);
-    }
+    setBatchZipUrl(null);
     const entries: { name: string; data: Uint8Array }[] = [];
     try {
       for (let i = 0; i < selectedFiles.length; i++) {
@@ -118,10 +121,7 @@ export function ExtraToolView({
   };
 
   const handleReset = (): void => {
-    if (batchZipUrl) {
-      URL.revokeObjectURL(batchZipUrl);
-      setBatchZipUrl(null);
-    }
+    setBatchZipUrl(null);
     setBatchError(null);
     setBatchProgress(null);
     job.reset();
