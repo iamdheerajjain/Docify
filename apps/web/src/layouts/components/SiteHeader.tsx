@@ -32,7 +32,7 @@ export function SiteHeader() {
   return (
     <header
       ref={headerRef}
-      className="site-header border-border bg-background/95 sticky top-0 z-30 border-b backdrop-blur-xs"
+      className="site-header border-border bg-background sticky top-0 z-30 border-b"
     >
       <div className="app-container flex h-14 items-center justify-between gap-3">
         <Link

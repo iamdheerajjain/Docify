@@ -1,7 +1,7 @@
 import type { ToolGroup } from '@repo/shared';
 import { Clock, Trash2 } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 
 import { Button } from '@/components/ui/button';
 import { SITE_NAME, SITE_TAGLINE } from '@/config/site';
@@ -13,7 +13,24 @@ import { useToolGroups } from '../hooks/useToolGroups';
 
 export default function HomePage() {
   const groups = useToolGroups();
-  const [activeGroup, setActiveGroup] = useState<'all' | ToolGroup>('all');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const rawCategory = searchParams.get('category');
+  const activeGroup: 'all' | ToolGroup =
+    groups.find((section) => section.group === rawCategory)?.group ?? 'all';
+  const setActiveGroup = (group: 'all' | ToolGroup) => {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (group === 'all') {
+          next.delete('category');
+        } else {
+          next.set('category', group);
+        }
+        return next;
+      },
+      { replace: true },
+    );
+  };
   const [recentJobs, setRecentJobs] = useState<readonly RecentJobEntry[]>(() =>
     readRecentHistory(),
   );
@@ -69,13 +86,13 @@ export default function HomePage() {
       <div
         role="group"
         aria-label="Filter tools by category"
-        className="mb-10 flex flex-wrap items-center justify-center gap-3"
+        className="-mx-3 mb-8 flex [scrollbar-width:none] flex-nowrap items-center justify-start gap-2 overflow-x-auto px-3 pb-1 sm:mx-0 sm:mb-10 sm:flex-wrap sm:justify-center sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden"
       >
         <button
           type="button"
           aria-pressed={activeGroup === 'all'}
           onClick={() => setActiveGroup('all')}
-          className={`micro-press focus-visible:ring-ring inline-flex h-10 items-center rounded-full border px-5 text-sm font-medium outline-none focus-visible:ring-2 ${
+          className={`micro-press focus-visible:ring-ring inline-flex h-10 shrink-0 items-center rounded-full border px-5 text-sm font-medium whitespace-nowrap outline-none focus-visible:ring-2 ${
             activeGroup === 'all'
               ? 'border-foreground bg-foreground text-background'
               : 'border-border bg-card text-foreground/80 hover:bg-muted hover:text-foreground'
@@ -91,7 +108,7 @@ export default function HomePage() {
               type="button"
               aria-pressed={isActive}
               onClick={() => setActiveGroup(section.group)}
-              className={`micro-press focus-visible:ring-ring inline-flex h-10 items-center rounded-full border px-5 text-sm font-medium outline-none focus-visible:ring-2 ${
+              className={`micro-press focus-visible:ring-ring inline-flex h-10 shrink-0 items-center rounded-full border px-5 text-sm font-medium whitespace-nowrap outline-none focus-visible:ring-2 ${
                 isActive
                   ? 'border-foreground bg-foreground text-background'
                   : 'border-border bg-card text-foreground/80 hover:bg-muted hover:text-foreground'

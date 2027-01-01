@@ -156,7 +156,7 @@ export function CommandPalette() {
           role="dialog"
           aria-modal="true"
           aria-label="Command palette"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4"
         >
           <button
             type="button"
@@ -263,7 +263,9 @@ export function CommandPalette() {
       >
         <Search className="size-3.5" aria-hidden="true" />
         <span className="text-xs">Search</span>
-        <kbd className="bg-muted rounded-full px-2 py-0.5 font-mono text-[0.6875rem]">Ctrl K</kbd>
+        <kbd className="bg-muted border-border rounded-md border px-1.5 py-0.5 font-mono text-[0.6875rem] leading-none">
+          Ctrl K
+        </kbd>
       </Button>
 
       <Button
